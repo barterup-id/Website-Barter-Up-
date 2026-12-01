@@ -263,60 +263,54 @@ export default function Home() {
             <div className="max-w-7xl mx-auto rounded-[2rem] overflow-hidden bg-white border border-[#6695fc]/20 shadow-[0_16px_40px_rgba(12,72,164,0.10)]">
               <div className="bg-[#0c48a4] text-white px-6 py-4 md:px-10 flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex rounded-full bg-[#f9fe8f] text-[#0c48a4] px-4 py-2 text-xs font-extrabold uppercase tracking-wide">New Event · Registration Open</span>
-                <span className="text-sm font-semibold">Barter Up! × AI Club</span>
+                <span className="text-sm font-semibold">Barter Up! English Networking</span>
               </div>
               <div className="grid lg:grid-cols-[1.1fr_0.9fr]">
                 <div className="p-6 md:p-10 lg:p-12">
-                  <h2 className="text-3xl md:text-4xl font-black text-[#0c48a4] leading-tight tracking-tight">Workshop: <span className="text-[#6695fc]">Create High Quality Video with Claude</span></h2>
-                  <p className="mt-5 text-[#0c48a4]/80 leading-relaxed">Your highly requested AI workshop is here! You’ve seen those viral videos created with Claude — now it’s time to learn how to make them yourself. Join this hands-on special collaboration and discover how to combine up-to-date social media strategies with the latest AI best practices to conceptualize, script, and produce high-quality video content efficiently.</p>
+                  <h2 className="text-3xl md:text-4xl font-black text-[#0c48a4] leading-tight tracking-tight">ENGLISH NETWORKING: <span className="text-[#6695fc]">Insider Secrets to Land Japan’s #1 MBA</span></h2>
+                  <p className="mt-5 text-[#0c48a4]/80 leading-relaxed">Join our full-English networking session and learn insider tips on applying to Japan’s #1 MBA, what GLOBIS really looks for in candidates, and how to network confidently — all in English.</p>
 
                   <div className="mt-6">
-                    <p className="text-xs font-extrabold uppercase tracking-wide text-[#6695fc]">Meet Your Speakers</p>
+                    <p className="text-xs font-extrabold uppercase tracking-wide text-[#6695fc]">Meet Your Speaker</p>
                     <div className="mt-3 grid sm:grid-cols-2 gap-3">
                       <div className="rounded-2xl bg-[#f2f6ff] p-4 text-[#0c48a4]">
-                        <p className="font-extrabold text-lg">Andre Tansil</p>
-                        <p className="mt-1 text-sm font-semibold">AI Automation Expert</p>
-                        <p className="mt-2 text-xs leading-relaxed text-[#0c48a4]/75">8+ years experience · Qove, SeoulTech, Ner Studio</p>
-                      </div>
-                      <div className="rounded-2xl bg-[#f2f6ff] p-4 text-[#0c48a4]">
-                        <p className="font-extrabold text-lg">Violita Febriana</p>
-                        <p className="mt-1 text-sm font-semibold">Social Media Strategist</p>
-                        <p className="mt-2 text-xs leading-relaxed text-[#0c48a4]/75">8+ years experience · Traveloka, Prime Video, dibimbing</p>
+                        <p className="font-extrabold text-lg">Shoko Namba</p>
+                        <p className="mt-1 text-sm font-semibold">Hub Leader, GLOBIS Indonesia</p>
+                        <p className="mt-2 text-xs leading-relaxed text-[#0c48a4]/75">Invited speaker · Japan’s #1 MBA</p>
                       </div>
                     </div>
                   </div>
 
                   <div className="mt-6 grid sm:grid-cols-2 gap-3 text-sm font-semibold text-[#0c48a4]">
-                    <span className="flex items-center gap-2 rounded-2xl bg-[#e9edf9] px-3 py-4 min-h-20"><Calendar className="w-4 h-4 shrink-0"/>Saturday, 28 November 2026</span>
-                    <span className="flex items-center gap-2 rounded-2xl bg-[#e9edf9] px-3 py-4 min-h-20"><Clock className="w-4 h-4 shrink-0"/>13:00 – 16:00 WIB</span>
-                    <a href="https://share.google/zufa92SWHg7W30wpW" target="_blank" rel="noopener noreferrer" className="sm:col-span-2 flex items-center gap-2 rounded-2xl bg-[#e9edf9] px-3 py-4 text-[#0c48a4] hover:bg-[#dce7ff] transition-colors"><MapPin className="w-4 h-4 shrink-0"/>KANTEEN &amp; CO, Tebet <span className="text-xs underline underline-offset-2">View location</span></a>
+                    <span className="flex items-center gap-2 rounded-2xl bg-[#e9edf9] px-3 py-4 min-h-20"><Calendar className="w-4 h-4 shrink-0"/>Sunday, 13 December 2026</span>
+                    <span className="flex items-center gap-2 rounded-2xl bg-[#e9edf9] px-3 py-4 min-h-20"><Clock className="w-4 h-4 shrink-0"/>11:00 – 14:00 WIB (Open Gate 10:30)</span>
+                    <a href="https://maps.app.goo.gl/df9gjT2oob79gNqB7" target="_blank" rel="noopener noreferrer" className="sm:col-span-2 flex items-center gap-2 rounded-2xl bg-[#e9edf9] px-3 py-4 text-[#0c48a4] hover:bg-[#dce7ff] transition-colors"><MapPin className="w-4 h-4 shrink-0"/>KOPIKINA, CIKINI — Jl. Raden Saleh Raya No.66, Jakarta Pusat <span className="text-xs underline underline-offset-2">View location</span></a>
                   </div>
                 </div>
 
                 <div className="bg-[#0c48a4] text-white p-6 md:p-10 lg:p-12 flex flex-col">
                   <h3 className="text-xl font-extrabold">What You’ll Learn</h3>
                   <ul className="mt-4 space-y-3 text-sm md:text-base leading-snug">
-                    <li>✓ Social Media Algorithm Update</li>
-                    <li>✓ What Makes a Good Video Content?</li>
-                    <li>✓ AI Best Practice in 2026</li>
-                    <li>✓ Create high-quality video content with Claude</li>
+                    <li>✓ Insider tips on applying to Japan’s #1 MBA</li>
+                    <li>✓ What GLOBIS really looks for in candidates</li>
+                    <li>✓ How to network confidently — all in English</li>
                   </ul>
 
                   <h3 className="mt-7 pt-6 border-t border-white/20 text-xl font-extrabold">Workshop Investment</h3>
                   <div className="mt-3 grid grid-cols-2 gap-3">
                     <div className="rounded-2xl bg-[#f9fe8f] p-4 text-[#0c48a4]">
                       <p className="text-xs font-extrabold uppercase tracking-wide">Early Bird</p>
-                      <p className="mt-1 text-2xl font-black">IDR 250K</p>
-                      <p className="mt-1 text-xs font-semibold">Until 20 November</p>
+                      <p className="mt-1 text-2xl font-black">Rp75.000</p>
+                      <p className="mt-1 text-xs font-semibold">1 – 5 December 2026</p>
                     </div>
                     <div className="rounded-2xl bg-white/10 border border-white/20 p-4">
                       <p className="text-xs font-extrabold uppercase tracking-wide">Normal Price</p>
-                      <p className="mt-1 text-2xl font-black">IDR 275K</p>
+                      <p className="mt-1 text-2xl font-black">Rp85.000</p>
                     </div>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-white/85">Includes snack &amp; drink, guidance from facilitators, and learning materials.</p>
-                  <a href="https://forms.gle/xofWpMQeCXeKkKcK6" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#f9fe8f] text-[#0c48a4] px-6 py-4 font-extrabold hover:bg-[#eff476] transition-colors">Save Your Seat Now <ArrowRight className="w-5 h-5"/></a>
-                  <p className="mt-3 text-center text-sm font-extrabold text-[#f9fe8f]">7 SEATS LEFT!</p>
+                  <p className="mt-4 text-sm leading-relaxed text-white/85">Includes Dining Voucher 10% from Kopikina + Doorprize worth 300K from Rianty Batik.</p>
+                  <a href="https://forms.gle/KnqCessC2ySL1xVk8" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#f9fe8f] text-[#0c48a4] px-6 py-4 font-extrabold hover:bg-[#eff476] transition-colors">Save Your Seat Now <ArrowRight className="w-5 h-5"/></a>
+                  <p className="mt-3 text-center text-sm font-extrabold text-[#f9fe8f]">Seats are limited.</p>
                 </div>
               </div>
             </div>
