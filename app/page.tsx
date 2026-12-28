@@ -406,26 +406,21 @@ export default function Home() {
 
           {/* STATS & IMPACT METRICS STRIP */}
           <section className="w-full bg-[#f2f6ff] py-12 px-4 md:px-8 lg:px-12 border-y border-[#6695fc]/20">
-            <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 text-center">
+            <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 text-center">
               <div className="flex flex-col items-center gap-1 p-5 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 transition-transform">
                 <span className="text-4xl md:text-5xl font-black text-[#6695fc]">1,000+</span>
                 <span className="text-sm font-bold text-[#0c48a4] uppercase tracking-wider">Members</span>
                 <span className="text-xs text-[#0c48a4]/70">Diversed professionals and founders</span>
               </div>
               <div className="flex flex-col items-center gap-1 p-5 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 transition-transform">
-                <span className="text-4xl md:text-5xl font-black text-[#0c48a4]">15+</span>
+                <span className="text-4xl md:text-5xl font-black text-[#0c48a4]">20+</span>
                 <span className="text-sm font-bold text-[#0c48a4] uppercase tracking-wider">Monthly Editions</span>
-                <span className="text-xs text-[#0c48a4]/70">Consistently Hosted in 2024-2025</span>
+                <span className="text-xs text-[#0c48a4]/70">2+ years running ...and still counting</span>
               </div>
               <div className="flex flex-col items-center gap-1 p-5 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 transition-transform">
                 <span className="text-4xl md:text-5xl font-black text-[#ff25af]">15+</span>
                 <span className="text-sm font-bold text-[#0c48a4] uppercase tracking-wider">Industry Mentors</span>
                 <span className="text-xs text-[#0c48a4]/70">With 7+ Years Experience</span>
-              </div>
-              <div className="flex flex-col items-center gap-1 p-5 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 transition-transform">
-                <span className="text-4xl md:text-5xl font-black text-[#0c48a4]">12+</span>
-                <span className="text-sm font-bold text-[#0c48a4] uppercase tracking-wider">Partners</span>
-                <span className="text-xs text-[#0c48a4]/70">From UMKM, venue, and media</span>
               </div>
             </div>
           </section>
