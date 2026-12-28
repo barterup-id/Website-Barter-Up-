@@ -478,7 +478,7 @@ export default function Home() {
                       Connected with fellow participants post-event.
                     </p>
                     <p className="text-sm text-[#0c48a4]/75 mt-1.5 leading-relaxed">
-                      Percakapan yang berlanjut jadi kolaborasi, diskusi karier, hingga teman diskusi baru di Jakarta.
+                      Conversations that turned into collaborations, career chats, and new peers across Jakarta.
                     </p>
                   </div>
                   <div className="w-full h-2 rounded-full bg-[#6695fc]/20 overflow-hidden">
