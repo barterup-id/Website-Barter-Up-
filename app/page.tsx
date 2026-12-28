@@ -45,7 +45,7 @@ export default function Home() {
       title: 'The Art of Surviving a Demanding Workplace',
       summary: 'Pekerjaan yang demanding bisa bikin kita berkembang, tapi juga bisa menguras mental kalau tidak dikelola. Kenali healthy challenge vs toxic pressure, set boundaries, dan bangun career growth yang sustainable.',
       author: 'Tim Barter Up!',
-      thumbnail: '/images/article-demanding-workplace.svg',
+      thumbnail: '/images/article-demanding-workplace.jpg',
       keywords: [
         'workplace mental health',
         'career development',
@@ -77,7 +77,7 @@ export default function Home() {
       title: 'Do You Really Need Venture Capital for Funding?',
       summary: 'VC bukan satu-satunya jalan untuk scale. Kenali venture capital, startup funding, bootstrapping, debt, grants, dan opsi lain sebelum menentukan sumber modal yang paling fit untuk bisnis.',
       author: 'Tim Barter Up!',
-      thumbnail: '/images/article-venture-capital.svg',
+      thumbnail: '/images/article-venture-capital.jpg',
       keywords: [
         'venture capital',
         'startup funding',
@@ -109,7 +109,7 @@ export default function Home() {
       title: 'Mau Jualan di TikTok? Kenali dulu “A-C-E”',
       summary: 'TikTok Shop menggabungkan discovery dan commerce. Framework A-C-E—Assortment, Content, Empowerment—membantu seller mengoptimalkan produk, content marketing, affiliate, campaign, ads, dan customer experience.',
       author: 'Tim Barter Up!',
-      thumbnail: '/images/article-tiktok-ace.svg',
+      thumbnail: '/images/article-tiktok-ace.jpg',
       keywords: [
         'TikTok Shop',
         'social commerce',
