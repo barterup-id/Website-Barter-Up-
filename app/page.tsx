@@ -627,64 +627,6 @@ export default function Home() {
             </div>
           </section>
 
-          {/* HOW AN EVENT WORKS (STEP BY STEP) */}
-          <section className="w-full py-16 lg:py-20 px-4 md:px-8 lg:px-12 bg-[#f2f6ff] border-y border-[#6695fc]/20" id="jadwal">
-            <div className="max-w-7xl mx-auto flex flex-col gap-12">
-              <div className="text-center max-w-2xl mx-auto flex flex-col gap-2">
-                <span className="text-xs uppercase text-[#6695fc] font-black tracking-widest">how we roll</span>
-                <h2 className="text-3xl md:text-4xl font-extrabold text-[#0c48a4] tracking-tight">
-                  How to Optimize Your Barter Up! Experience
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
-                {/* Step 1 */}
-                <div className="flex flex-col gap-3 p-6 rounded-2xl bg-white border border-[#6695fc]/20 shadow-sm relative hover:-translate-y-1 transition-all">
-                  <div className="w-10 h-10 rounded-full bg-[#f2f6ff] border-2 border-[#6695fc] text-[#6695fc] flex items-center justify-center text-lg font-black">
-                    1
-                  </div>
-                  <h4 className="text-lg font-bold text-[#0c48a4]">Networking &amp; Learning</h4>
-                  <p className="text-sm text-[#0c48a4]/75">
-                    Datang untuk tambah relasi baru sambil belajar topik dari expert speaker. We encourage you to bring your business card and business samples!
-                  </p>
-                </div>
-
-                {/* Step 2 */}
-                <div className="flex flex-col gap-3 p-6 rounded-2xl bg-white border border-[#6695fc]/20 shadow-sm relative hover:-translate-y-1 transition-all">
-                  <div className="w-10 h-10 rounded-full bg-[#6695fc] text-white flex items-center justify-center text-lg font-black shadow-md">
-                    2
-                  </div>
-                  <h4 className="text-lg font-bold text-[#0c48a4]">Barter Your Expertise</h4>
-                  <p className="text-sm text-[#0c48a4]/75">
-                    Gunakan waktu networking untuk sekaligus belajar dari sesama peserta. Jangan lupa untuk &quot;barter&quot; skill kamu juga ya!
-                  </p>
-                </div>
-
-                {/* Step 3 */}
-                <div className="flex flex-col gap-3 p-6 rounded-2xl bg-white border border-[#6695fc]/20 shadow-sm relative hover:-translate-y-1 transition-all">
-                  <div className="w-10 h-10 rounded-full bg-[#f9fe8f] text-[#0c48a4] border border-[#0c48a4]/30 flex items-center justify-center text-lg font-black shadow-sm">
-                    3
-                  </div>
-                  <h4 className="text-lg font-bold text-[#0c48a4]">Join Community</h4>
-                  <p className="text-sm text-[#0c48a4]/75">
-                    Gabung grup WhatsApp community Barter Up! untuk tambah relasi, share insight, dan saling bantu sesama member
-                  </p>
-                </div>
-
-                {/* Step 4 */}
-                <div className="flex flex-col gap-3 p-6 rounded-2xl bg-white border border-[#6695fc]/20 shadow-sm relative hover:-translate-y-1 transition-all">
-                  <div className="w-10 h-10 rounded-full bg-[#b4e26d] text-[#0c48a4] border border-[#0c48a4]/30 flex items-center justify-center text-lg font-black shadow-sm">
-                    4
-                  </div>
-                  <h4 className="text-lg font-bold text-[#0c48a4]">You Can Help Too!</h4>
-                  <p className="text-sm text-[#0c48a4]/75">
-                    We receive requests from our members too! Whether it&apos;s a topic you want to learn or a new way of learning, our ears are open!
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
           {/* COMMUNITY MOMENTS & ACTION GALLERY */}
           <section className="w-full py-16 lg:py-24 px-4 md:px-8 lg:px-12 bg-white" id="galeri">
             <div className="max-w-7xl mx-auto flex flex-col gap-10">
