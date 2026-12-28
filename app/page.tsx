@@ -442,9 +442,6 @@ export default function Home() {
                     What Actually Happens at Barter Up!
                   </h2>
                 </div>
-                <p className="text-sm md:text-base text-[#0c48a4]/75 max-w-md leading-relaxed">
-                  Bukan sekadar datang, dengar, lalu pulang. Ini dampak nyata yang dirasakan peserta setelah ikut sesi Barter Up!.
-                </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
