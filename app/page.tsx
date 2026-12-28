@@ -430,6 +430,114 @@ export default function Home() {
             </div>
           </section>
 
+          {/* REAL MEMBER IMPACT BENTO (2x2) */}
+          <section className="w-full py-16 lg:py-20 px-4 md:px-8 lg:px-12 bg-white border-b border-[#6695fc]/15" id="impact">
+            <div className="max-w-7xl mx-auto flex flex-col gap-10">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div className="flex flex-col items-start gap-3 max-w-2xl">
+                  <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#f9fe8f] text-[#0c48a4] text-xs font-extrabold uppercase tracking-wider border border-[#0c48a4]/15">
+                    Real Member Impact
+                  </span>
+                  <h2 className="text-3xl md:text-4xl font-extrabold text-[#0c48a4] tracking-tight leading-snug">
+                    What Actually Happens at Barter Up!
+                  </h2>
+                </div>
+                <p className="text-sm md:text-base text-[#0c48a4]/75 max-w-md leading-relaxed">
+                  Bukan sekadar datang, dengar, lalu pulang. Ini dampak nyata yang dirasakan peserta setelah ikut sesi Barter Up!.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+                {/* 65% — Cross-Industry (Periwinkle Card) */}
+                <div className="flex flex-col justify-between gap-6 p-7 md:p-8 rounded-3xl bg-[#6695fc] text-white shadow-md hover:-translate-y-0.5 hover:shadow-xl transition-all">
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="text-5xl md:text-6xl font-black tracking-tight text-[#f9fe8f] leading-none">
+                      65%
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-white/20 text-white text-[11px] font-extrabold uppercase tracking-wider">
+                      Cross-Industry
+                    </span>
+                  </div>
+                  <p className="text-base md:text-lg font-semibold leading-snug max-w-md">
+                    Got their most insightful takeaway from someone outside their own field.
+                  </p>
+                  <div className="w-full h-2 rounded-full bg-white/25 overflow-hidden">
+                    <div className="h-full rounded-full bg-[#f9fe8f]" style={{width: '65%'}} />
+                  </div>
+                </div>
+
+                {/* 57% — Post-Event (Ice Blue Card) */}
+                <div className="flex flex-col justify-between gap-6 p-7 md:p-8 rounded-3xl bg-[#f2f6ff] text-[#0c48a4] border border-[#6695fc]/25 hover:-translate-y-0.5 hover:shadow-lg transition-all">
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="text-5xl md:text-6xl font-black tracking-tight text-[#0c48a4] leading-none">
+                      57%
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-[#6695fc]/15 text-[#0c48a4] text-[11px] font-extrabold uppercase tracking-wider">
+                      Post-Event
+                    </span>
+                  </div>
+                  <div>
+                    <p className="text-base md:text-lg font-semibold leading-snug max-w-md">
+                      Connected with fellow participants post-event.
+                    </p>
+                    <p className="text-sm text-[#0c48a4]/75 mt-1.5 leading-relaxed">
+                      Percakapan yang berlanjut jadi kolaborasi, diskusi karier, hingga teman diskusi baru di Jakarta.
+                    </p>
+                  </div>
+                  <div className="w-full h-2 rounded-full bg-[#6695fc]/20 overflow-hidden">
+                    <div className="h-full rounded-full bg-[#6695fc]" style={{width: '57%'}} />
+                  </div>
+                </div>
+
+                {/* 1 in 2 — Teacher & Student (White Card with Pink Accent) */}
+                <div className="flex flex-col justify-between gap-6 p-7 md:p-8 rounded-3xl bg-white text-[#0c48a4] border border-[#6695fc]/25 shadow-sm hover:-translate-y-0.5 hover:shadow-lg transition-all">
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="text-5xl md:text-6xl font-black tracking-tight text-[#ff25af] leading-none">
+                      1 in 2
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-[#ff25af]/10 text-[#ff25af] text-[11px] font-extrabold uppercase tracking-wider">
+                      Active Barter
+                    </span>
+                  </div>
+                  <div>
+                    <p className="text-base md:text-lg font-semibold leading-snug max-w-md">
+                      Acted as both a teacher and a student.
+                    </p>
+                    <p className="text-sm text-[#0c48a4]/75 mt-1.5 leading-relaxed">
+                      Not just sitting and listening, but actually sharing too!
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2.5" aria-hidden="true">
+                    <span className="w-6 h-6 rounded-full bg-[#ff25af]" />
+                    <span className="w-6 h-6 rounded-full bg-[#ff25af]/20" />
+                    <span className="text-xs font-bold text-[#0c48a4]/75 ml-1">50% two-way sharing</span>
+                  </div>
+                </div>
+
+                {/* 1 in 3 — Applied Immediately (Deep Royal Blue Card) */}
+                <div className="flex flex-col justify-between gap-6 p-7 md:p-8 rounded-3xl bg-[#0c48a4] text-white shadow-md hover:-translate-y-0.5 hover:shadow-xl transition-all">
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="text-5xl md:text-6xl font-black tracking-tight text-[#f9fe8f] leading-none">
+                      1 in 3
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-[#f9fe8f]/15 text-[#f9fe8f] text-[11px] font-extrabold uppercase tracking-wider">
+                      Actionable
+                    </span>
+                  </div>
+                  <p className="text-base md:text-lg font-semibold leading-snug max-w-md">
+                    Immediately applied what they learned at work or shared it with their team.
+                  </p>
+                  <div className="flex items-center gap-2.5" aria-hidden="true">
+                    <span className="w-6 h-6 rounded-full bg-[#f9fe8f]" />
+                    <span className="w-6 h-6 rounded-full bg-white/20" />
+                    <span className="w-6 h-6 rounded-full bg-white/20" />
+                    <span className="text-xs font-bold text-white/80 ml-1">Immediate real-world impact</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
           {/* WHAT IS BARTER UP? (THE 4 CORE PILLARS) */}
           <section className="w-full py-16 lg:py-24 px-4 md:px-8 lg:px-12 bg-white" id="cara-kerja">
             <div className="max-w-7xl mx-auto flex flex-col gap-12">
