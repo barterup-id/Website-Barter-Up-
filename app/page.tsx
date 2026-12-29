@@ -406,21 +406,26 @@ export default function Home() {
 
           {/* STATS & IMPACT METRICS STRIP */}
           <section className="w-full bg-[#f2f6ff] py-12 px-4 md:px-8 lg:px-12 border-y border-[#6695fc]/20">
-            <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 text-center">
+            <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 text-center">
               <div className="flex flex-col items-center gap-1 p-5 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 transition-transform">
                 <span className="text-4xl md:text-5xl font-black text-[#6695fc]">1,000+</span>
                 <span className="text-sm font-bold text-[#0c48a4] uppercase tracking-wider">Members</span>
                 <span className="text-xs text-[#0c48a4]/70">Diversed professionals and founders</span>
               </div>
               <div className="flex flex-col items-center gap-1 p-5 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 transition-transform">
-                <span className="text-4xl md:text-5xl font-black text-[#0c48a4]">20+</span>
+                <span className="text-4xl md:text-5xl font-black text-[#0c48a4]">15+</span>
                 <span className="text-sm font-bold text-[#0c48a4] uppercase tracking-wider">Monthly Editions</span>
-                <span className="text-xs text-[#0c48a4]/70">2+ years running ...and still counting</span>
+                <span className="text-xs text-[#0c48a4]/70">Consistently Hosted in 2024-2025</span>
               </div>
               <div className="flex flex-col items-center gap-1 p-5 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 transition-transform">
                 <span className="text-4xl md:text-5xl font-black text-[#ff25af]">15+</span>
                 <span className="text-sm font-bold text-[#0c48a4] uppercase tracking-wider">Industry Mentors</span>
                 <span className="text-xs text-[#0c48a4]/70">With 7+ Years Experience</span>
+              </div>
+              <div className="flex flex-col items-center gap-1 p-5 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 transition-transform">
+                <span className="text-4xl md:text-5xl font-black text-[#0c48a4]">12+</span>
+                <span className="text-sm font-bold text-[#0c48a4] uppercase tracking-wider">Partners</span>
+                <span className="text-xs text-[#0c48a4]/70">From UMKM, venue, and media</span>
               </div>
             </div>
           </section>
@@ -966,7 +971,7 @@ export default function Home() {
                     <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
                   </summary>
                   <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
-                    Siapa saja yang ingin belajar dan bertumbuh! Mulai dari profesional korporat, freelancer, digital marketer, desainer, developer, hingga owner business yang ingin memperluas network dan ilmu.
+                    Siapa saja yang ingin belajar dan bertumbuh! Mulai dari profesional korporat, freelancer, digital marketer, desainer, developer, hingga owner business yang ingin memperluas network dan ilmu. Peserta kami datang dari berbagai industri — justru di situlah serunya: kamu akan dapat insight segar dari orang-orang di luar bidangmu, yang sering kali nggak kepikiran sebelumnya.
                   </p>
                 </details>
 
@@ -977,7 +982,7 @@ export default function Home() {
                     <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
                   </summary>
                   <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
-                    Setiap event Barter Up! ada 1 jam networking session dimana setiap peserta bisa mingle, ngobrol, dan saling tukar kartu nama. Pada event-event tertentu peserta juga bisa request ingin satu table dengan peserta dengan background tertentu agar bisa barter ilmu sesuai harapan mereka.
+                    Di Barter Up!, setiap orang adalah guru sekaligus murid. Sebelum sesi dimulai, kamu mengisi pemetaan singkat tentang keahlian yang kamu kuasai dan tantangan yang sedang kamu hadapi. Saat networking, kamu akan duduk di meja kecil berisi 5–7 orang yang sudah kami pasangkan berdasarkan kebutuhan dan keahlian masing-masing — jadi obrolannya langsung nyambung dan solutif, bukan basa-basi. Kamu pulang membawa insight baru, sekaligus jadi orang yang membantu peserta lain bertumbuh.
                   </p>
                 </details>
 
@@ -988,7 +993,7 @@ export default function Home() {
                     <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
                   </summary>
                   <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
-                    Sama sekali enggak wajib. Ada beberapa peserta Barter Up! yang bahkan masih sekolah.
+                    Sama sekali enggak wajib. Peserta Barter Up! sangat beragam: ada karyawan, freelancer, job seeker, founder, owner UMKM, bahkan beberapa yang masih sekolah atau kuliah. Yang penting bukan jabatanmu, tapi kemauan untuk belajar, berbagi, dan berkenalan dengan orang baru.
                   </p>
                 </details>
 
@@ -999,7 +1004,100 @@ export default function Home() {
                     <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
                   </summary>
                   <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
-                    Acara networking diadakan setiap 1 kali dalam setiap bulan di area Jakarta pusat atau Jakarta Selatan. Di luar acara networking bulanan, ada juga acara ketemuan khusus untuk member yang sifatnya ocassional.
+                    Acara networking utama kami diadakan 1 kali setiap bulan di area Jakarta Pusat atau Jakarta Selatan, biasanya di akhir pekan supaya nyaman untuk yang bekerja. Di luar acara bulanan, ada juga pertemuan khusus member yang sifatnya occasional — misalnya workshop tematik atau sesi belajar bareng. Detail lokasi selalu kami umumkan saat pendaftaran dibuka.
+                  </p>
+                </details>
+
+                {/* Q5 */}
+                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all">
+                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
+                    <span>Bagaimana cara daftar event Barter Up!?</span>
+                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
+                  </summary>
+                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
+                    Gampang banget! Pendaftaran dibuka sekitar 2 minggu sebelum hari-H lewat form registrasi yang kami bagikan di website ini dan Instagram @barterup.id. Alurnya:<br />
+                    1. Isi form registrasi dengan data dirimu dan topik yang ingin kamu pelajari.<br />
+                    2. Lakukan pembayaran sesuai harga periode yang sedang berlaku (Pre-Registration, Early Bird, atau Normal), lalu unggah bukti transfernya di form yang sama.<br />
+                    3. Setelah pembayaranmu terverifikasi, kamu akan menerima email konfirmasi berisi nomor tiket dan detail acara — simpan email itu baik-baik ya.<br />
+                    4. Datang di hari-H, check-in dengan nama atau nomor tiketmu, dan siap-siap networking!<br />
+                    Kuota tiap event kami batasi supaya sesi meja kecilnya tetap intim dan berkualitas, jadi kalau sudah sreg, jangan tunggu sampai kuotanya habis ya.
+                  </p>
+                </details>
+
+                {/* Q6 */}
+                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all">
+                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
+                    <span>Apakah bergabung dengan komunitas Barter Up! gratis?</span>
+                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
+                  </summary>
+                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
+                    Ada dua pintunya. Pertama, mailing list kami gratis untuk siapa saja — daftar lewat website ini dan kamu akan jadi yang pertama tahu setiap kali pendaftaran event dibuka, termasuk info harga paling hemat. Kedua, untuk jadi member komunitas (termasuk masuk grup WhatsApp Barter Up!), kamu perlu ikut minimal 1 event kami dulu. Kenapa? Karena komunitas ini dibangun dari pertemuan nyata: semua member sudah pernah ketemu dan ngobrol langsung, jadi grupnya aktif, hangat, dan bebas spam.
+                  </p>
+                </details>
+
+                {/* Q7 */}
+                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all">
+                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
+                    <span>Berapa harga tiket event Barter Up!?</span>
+                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
+                  </summary>
+                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
+                    Harga tiket berbeda di tiap event tergantung tema dan venue, dan ada 3 periode pendaftaran: Pre-Registration khusus untuk komunitas (paling hemat, biasanya dibuka 48 jam pertama), Early Bird, lalu Normal sampai hari-H atau kuota habis. Harga yang sedang berlaku selalu tertera jelas di form registrasi — jadi makin cepat kamu daftar, makin hemat. Tiketmu sudah termasuk sesi networking terstruktur dan kesempatan kenalan dengan puluhan profesional serta owner bisnis dalam satu ruangan.
+                  </p>
+                </details>
+
+                {/* Q8 */}
+                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all">
+                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
+                    <span>Saya datang sendiri, apakah akan canggung?</span>
+                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
+                  </summary>
+                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
+                    Tenang, kamu nggak sendirian — kebanyakan peserta kami juga datang sendiri! Beda dengan networking bebas yang sering bikin bingung mau ngobrol sama siapa, di Barter Up! kamu langsung duduk di meja kecil yang sudah kami atur isinya, dengan fasilitator yang memandu jalannya obrolan. Jadi sejak menit pertama kamu sudah punya teman ngobrol, dan pulangnya bawa kenalan baru dari berbagai industri.
+                  </p>
+                </details>
+
+                {/* Q9 */}
+                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all">
+                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
+                    <span>Event-nya pakai bahasa apa?</span>
+                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
+                  </summary>
+                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
+                    Mayoritas event kami menggunakan bahasa Indonesia santai, jadi semua orang bisa ikut ngobrol dengan nyaman. Sesekali kami mengadakan sesi English Networking untuk yang ingin melatih bahasa Inggris sambil networking — sesi seperti ini selalu ditandai jelas di judul event-nya, dan tetap ramah untuk semua level, nggak perlu takut salah grammar.
+                  </p>
+                </details>
+
+                {/* Q10 */}
+                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all">
+                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
+                    <span>Kalau saya berhalangan hadir setelah daftar, bagaimana?</span>
+                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
+                  </summary>
+                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
+                    Kabari kami secepatnya lewat DM Instagram @barterup.id atau email ke hello@barterup.id ya, supaya seat-mu bisa kami tawarkan ke peserta lain di waiting list. Perlu diketahui, tiket yang sudah dibeli tidak dapat di-refund untuk pembatalan dari pihak peserta, karena kuota dan persiapan acara sudah kami kunci berdasarkan jumlah pendaftar. Jadi pastikan jadwalmu kosong sebelum mendaftar ya.
+                  </p>
+                </details>
+
+                {/* Q11 */}
+                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all">
+                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
+                    <span>Kapan event berikutnya?</span>
+                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
+                  </summary>
+                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
+                    Setelah rangkaian event 2026 selesai, kami akan kembali dengan event networking berikutnya di Februari 2027 — dengan tema dan pembicara baru yang sedang kami siapkan. Supaya nggak ketinggalan, join mailing list gratis di website ini atau follow Instagram @barterup.id; info pendaftaran dan harga Pre-Registration akan kami umumkan di sana lebih dulu.
+                  </p>
+                </details>
+
+                {/* Q12 */}
+                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all">
+                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
+                    <span>Saya mau kolaborasi / sponsor / menawarkan venue, bagaimana caranya?</span>
+                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
+                  </summary>
+                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
+                    Wah, senang sekali dengarnya! Barter Up! terbuka untuk kolaborasi venue, sponsor, brand activation, maupun pembicara. Langkah pertamanya: kirim proposal kolaborasimu lewat bit.ly/HelloBarterUp. Tim kami akan meninjau proposalmu dan menghubungimu untuk diskusi langkah berikutnya. Sampai ketemu di proposalmu!
                   </p>
                 </details>
               </div>
