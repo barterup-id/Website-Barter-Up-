@@ -1,7 +1,9 @@
 'use client';
 
 import {X, Clock, User, Share2, Bookmark, CheckCircle} from 'lucide-react';
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
+import {motion, AnimatePresence} from 'motion/react';
+import {EASE_OUT} from '@/components/MotionPrimitives';
 
 export interface ArticleItem {
   id: string;
@@ -23,7 +25,14 @@ interface ArticleReaderModalProps {
 export default function ArticleReaderModal({article, onClose}: ArticleReaderModalProps) {
   const [copied, setCopied] = useState(false);
 
-  if (!article) return null;
+  useEffect(() => {
+    if (!article) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [article, onClose]);
 
   const handleShare = () => {
     if (typeof window !== 'undefined') {
@@ -34,15 +43,33 @@ export default function ArticleReaderModal({article, onClose}: ArticleReaderModa
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl max-h-[90vh] bg-white rounded-3xl shadow-2xl border border-slate-100 p-6 md:p-8 overflow-y-auto">
-        <button
+    <AnimatePresence>
+      {article && (
+        <motion.div
+          key="article-backdrop"
+          initial={{opacity: 0}}
+          animate={{opacity: 1}}
+          exit={{opacity: 0}}
+          transition={{duration: 0.18, ease: EASE_OUT}}
           onClick={onClose}
-          className="sticky top-0 float-right -mt-2 -mr-2 text-slate-400 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 p-2 rounded-full transition-colors z-20"
-          aria-label="Tutup"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
         >
-          <X className="w-5 h-5" />
-        </button>
+          <motion.div
+            key={article.id}
+            initial={{opacity: 0, scale: 0.95, y: 10}}
+            animate={{opacity: 1, scale: 1, y: 0}}
+            exit={{opacity: 0, scale: 0.96, y: 6}}
+            transition={{duration: 0.22, ease: EASE_OUT}}
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-2xl max-h-[90vh] bg-white rounded-3xl shadow-2xl border border-slate-100 p-6 md:p-8 overflow-y-auto"
+          >
+            <button
+              onClick={onClose}
+              className="sticky top-0 float-right -mt-2 -mr-2 text-slate-400 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 p-2 rounded-full transition-all active:scale-95 z-20 cursor-pointer"
+              aria-label="Tutup"
+            >
+              <X className="w-5 h-5" />
+            </button>
 
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-3">
@@ -98,7 +125,9 @@ export default function ArticleReaderModal({article, onClose}: ArticleReaderModa
             ))}
           </div>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
