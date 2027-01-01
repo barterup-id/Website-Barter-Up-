@@ -657,33 +657,60 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Photo Mosaic Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-5">
-                {/* Big Showcase Left Column (7 cols) */}
-                <div className="md:col-span-2 lg:col-span-7 flex flex-col gap-5">
-                  <div className="relative rounded-3xl overflow-hidden shadow-lg border border-[#6695fc]/30 group h-80 sm:h-96">
-                    <Image
-                      alt="Peserta Barter Up berfoto bersama banner networking di Jakarta"
-                      fill
-                      referrerPolicy="no-referrer"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9GPoDrQhT640kEpwQCYWyieD5X62FbJgMSj5IUwTQIqmwaDQsIL-98Y_tynHdwtMlFON3T71Zvx0Si6ZAY_peIQZELVOlubOusGojP2dW-_3pIKi_s9LZuP3KNV56taMXRt8k-EOr9VZ3wmQTZKYlFHdlB48oyPrrDRdGVXsPrGUnR5Ux6txRt_t2QSf-ETHN6jxU0hp54AnHVAxzTYznldAjmsgirk-Ex7w5UPlk6-bbpuunTBRPc0WwChjwYoBAD8HVb6XLBR2FCw"
-                      style={{objectPosition: 'center 70%'}}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0c48a4]/85 via-[#0c48a4]/20 to-transparent flex items-end p-6 z-10 pointer-events-none">
-                      <div>
-                        <span className="px-2.5 py-1 rounded-lg bg-[#f9fe8f] text-[#0c48a4] text-xs uppercase font-extrabold border border-[#0c48a4]/20">
-                          English Networking
-                        </span>
-                        <p className="text-white text-lg md:text-xl font-bold mt-1.5">
-                          Landing a Remote Job
-                        </p>
+              {/* Symmetrical 2-over-3 Photo Grid */}
+              <div className="flex flex-col gap-5">
+                {/* Top Row: 2 Equal Cards (50/50) */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <FadeInUp delay={0}>
+                    <div className="relative rounded-3xl overflow-hidden shadow-md border border-[#6695fc]/25 group h-72 sm:h-80">
+                      <Image
+                        alt="Peserta Barter Up berfoto bersama banner networking di Jakarta"
+                        fill
+                        referrerPolicy="no-referrer"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9GPoDrQhT640kEpwQCYWyieD5X62FbJgMSj5IUwTQIqmwaDQsIL-98Y_tynHdwtMlFON3T71Zvx0Si6ZAY_peIQZELVOlubOusGojP2dW-_3pIKi_s9LZuP3KNV56taMXRt8k-EOr9VZ3wmQTZKYlFHdlB48oyPrrDRdGVXsPrGUnR5Ux6txRt_t2QSf-ETHN6jxU0hp54AnHVAxzTYznldAjmsgirk-Ex7w5UPlk6-bbpuunTBRPc0WwChjwYoBAD8HVb6XLBR2FCw"
+                        style={{objectPosition: 'center 70%'}}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0c48a4]/85 via-[#0c48a4]/20 to-transparent flex items-end p-6 z-10 pointer-events-none">
+                        <div>
+                          <span className="inline-block px-2.5 py-1 rounded-lg bg-[#f9fe8f] text-[#0c48a4] text-[11px] uppercase font-extrabold tracking-wide border border-[#0c48a4]/15">
+                            English Networking
+                          </span>
+                          <p className="text-white text-lg md:text-xl font-bold mt-2 leading-snug">
+                            Landing a Remote Job
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  </FadeInUp>
 
-                  <div className="grid grid-cols-2 gap-5">
-                    <div className="relative rounded-2xl overflow-hidden shadow-sm border border-[#6695fc]/25 group h-52 sm:h-60">
+                  <FadeInUp delay={0.07}>
+                    <div className="relative rounded-3xl overflow-hidden shadow-md border border-[#6695fc]/25 group h-72 sm:h-80">
+                      <Image
+                        alt="Pembicara tamu membawakan materi workshop interaktif"
+                        fill
+                        referrerPolicy="no-referrer"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6e3T-anOQzH4lYD-cNBPcQtg0uGQQNEskb7_NGwT_dSV6Mm0Ar09f_AuCRBd7XnCB0arhNFoJ86UQliIvSkzX-dHOiWEkDn3Bd-UdeNx5Q3IIOmuoHx3pDzi4Kl3Rzy6jsC6B1WEoAKyXNrzY2SWB97VhwoTohrMXyQaOssbtD5NDCRUbpSf93ioUTLJe1Nzhs_nw8sJFFetgEHf9p4HFejcB__pY1JfXHuXiR1sOZdyOl-palzRxdIvCBrw8s91bsQ"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0c48a4]/85 via-[#0c48a4]/20 to-transparent flex items-end p-6 z-10 pointer-events-none">
+                        <div>
+                          <span className="inline-block px-2.5 py-1 rounded-lg bg-[#6695fc] text-white text-[11px] uppercase font-extrabold tracking-wide shadow-sm">
+                            Founders Club
+                          </span>
+                          <p className="text-white text-lg md:text-xl font-bold mt-2 leading-snug">
+                            How to Get Funding for Your Business
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </FadeInUp>
+                </div>
+
+                {/* Bottom Row: 3 Equal Cards (33/33/33) */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  <FadeInUp delay={0.1}>
+                    <div className="relative rounded-3xl overflow-hidden shadow-md border border-[#6695fc]/25 group h-60 sm:h-64">
                       <Image
                         alt="Diskusi santai peserta di lounge"
                         fill
@@ -691,14 +718,21 @@ export default function Home() {
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuCptIm2dFoi4W6RiMTUv8b1y7EeSoj_cbo_ANjxYVkIJGJYH1gVqLJhOgJAlR8unGkI8Y279jFDwHBGVO0iW5xbmyqMoeO2TadmJzjLfgloAZ_Oxv-8No3POq4Uu3cHG3opIkrbrojYOXtkW3nYc81kn3PxaDcubMR_jIo2LkWbymDcgAGNLEGfCi3VNxT85FQMHpxaOOUQ37f18PfTtINE_waWqJi1lGkMO52fXODEDT752Ktuxkmh6MDBtlUAMdvOdw"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0c48a4]/85 via-transparent to-transparent flex items-end p-4 z-10 pointer-events-none">
-                        <span className="text-white text-sm font-semibold">
-                          How to Survive a Demanding Workplace
-                        </span>
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0c48a4]/85 via-[#0c48a4]/15 to-transparent flex items-end p-5 z-10 pointer-events-none">
+                        <div>
+                          <span className="inline-block px-2.5 py-0.5 rounded-lg bg-[#b4e26d] text-[#0c48a4] text-[10px] uppercase font-extrabold tracking-wide">
+                            Career Session
+                          </span>
+                          <p className="text-white text-base font-bold mt-1.5 leading-snug">
+                            How to Survive a Demanding Workplace
+                          </p>
+                        </div>
                       </div>
                     </div>
+                  </FadeInUp>
 
-                    <div className="relative rounded-2xl overflow-hidden shadow-sm border border-[#6695fc]/25 group h-52 sm:h-60">
+                  <FadeInUp delay={0.16}>
+                    <div className="relative rounded-3xl overflow-hidden shadow-md border border-[#6695fc]/25 group h-60 sm:h-64">
                       <Image
                         alt="Networking santai setelah meetup"
                         fill
@@ -706,50 +740,41 @@ export default function Home() {
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7nJ2xZCH7-eNbkxxQ25UBvIIN1Hy9It8KoOOseCDZJxjZQFmAJxY-8-KdW3sdcm6l0wPP3hdREM5jO4op9o9v-_aePTfEWCudsEmarVUkCsH5ECIaNiWlM0YZvV-mS8v7qtSE7Jn6677TaOR-V7USkov2JjXT-oDarXMgxZ-u3p8HNO0APFu34G2I8gv13YHkKU6drlsaJR6yEuH6WjoR2le5yR-aML8ZajTmb5PSa2ph_ORNNRfadlmI2uuy-2_e2tQnAyM8lG7Ghw"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0c48a4]/85 via-transparent to-transparent flex items-end p-4 z-10 pointer-events-none">
-                        <span className="text-white text-sm font-semibold">Social Media 101</span>
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0c48a4]/85 via-[#0c48a4]/15 to-transparent flex items-end p-5 z-10 pointer-events-none">
+                        <div>
+                          <span className="inline-block px-2.5 py-0.5 rounded-lg bg-[#f9fe8f] text-[#0c48a4] text-[10px] uppercase font-extrabold tracking-wide">
+                            Workshop
+                          </span>
+                          <p className="text-white text-base font-bold mt-1.5 leading-snug">
+                            Social Media 101
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </div>
+                  </FadeInUp>
 
-                {/* Showcase Right Column (5 cols) */}
-                <div className="md:col-span-1 lg:col-span-5 flex flex-col gap-5">
-                  <div className="relative rounded-3xl overflow-hidden shadow-lg border border-[#6695fc]/30 group h-80 sm:h-96">
-                    <Image
-                      alt="Pembicara tamu membawakan materi workshop interaktif"
-                      fill
-                      referrerPolicy="no-referrer"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6e3T-anOQzH4lYD-cNBPcQtg0uGQQNEskb7_NGwT_dSV6Mm0Ar09f_AuCRBd7XnCB0arhNFoJ86UQliIvSkzX-dHOiWEkDn3Bd-UdeNx5Q3IIOmuoHx3pDzi4Kl3Rzy6jsC6B1WEoAKyXNrzY2SWB97VhwoTohrMXyQaOssbtD5NDCRUbpSf93ioUTLJe1Nzhs_nw8sJFFetgEHf9p4HFejcB__pY1JfXHuXiR1sOZdyOl-palzRxdIvCBrw8s91bsQ"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0c48a4]/90 via-[#0c48a4]/30 to-transparent flex items-end p-6 z-10 pointer-events-none">
-                      <div>
-                        <span className="px-2.5 py-1 rounded-lg bg-[#6695fc] text-white text-xs uppercase font-extrabold shadow-sm">
-                          Founders club
-                        </span>
-                        <p className="text-white text-lg md:text-xl font-bold mt-1.5">
-                          How to Get Funding for Your Business
-                        </p>
+                  <FadeInUp delay={0.22}>
+                    <div className="relative rounded-3xl overflow-hidden shadow-md border border-[#6695fc]/25 group h-60 sm:h-64">
+                      <Image
+                        alt="Group foto bersama seluruh peserta Barter Up"
+                        fill
+                        referrerPolicy="no-referrer"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSKVR5XWWayq2IF5aPXdzU39GQMpNGjlQPh_bTa136G3H28Kgs44DLKy6nU-w_HygNNnHgj7s6TQwBeiNJtKLJprQWR4FWXvJH7wCnorAaObTqOWGODF-h9rCfBlU6LFDfel_xYhkR9RLTeL6_YROD2dB1EB-EDlQUOeaeB150ouOkLU4qxXWBJFaeYSvjy1MJ1keI2pKy9b_H_PddPQEcgtbvzRgl6w1_No4003gOaOBtbvQcpCbRVyJ0ZfElWSPh4A"
+                        style={{objectPosition: 'center 72%'}}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0c48a4]/85 via-[#0c48a4]/15 to-transparent flex items-end p-5 z-10 pointer-events-none">
+                        <div>
+                          <span className="inline-block px-2.5 py-0.5 rounded-lg bg-[#ff25af] text-white text-[10px] uppercase font-extrabold tracking-wide">
+                            All-Women Networking
+                          </span>
+                          <p className="text-white text-base font-bold mt-1.5 leading-snug">
+                            Women in Business
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-
-                  <div className="relative rounded-2xl overflow-hidden shadow-sm border border-[#6695fc]/25 group h-52 sm:h-60">
-                    <Image
-                      alt="Group foto bersama seluruh peserta Barter Up"
-                      fill
-                      referrerPolicy="no-referrer"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSKVR5XWWayq2IF5aPXdzU39GQMpNGjlQPh_bTa136G3H28Kgs44DLKy6nU-w_HygNNnHgj7s6TQwBeiNJtKLJprQWR4FWXvJH7wCnorAaObTqOWGODF-h9rCfBlU6LFDfel_xYhkR9RLTeL6_YROD2dB1EB-EDlQUOeaeB150ouOkLU4qxXWBJFaeYSvjy1MJ1keI2pKy9b_H_PddPQEcgtbvzRgl6w1_No4003gOaOBtbvQcpCbRVyJ0ZfElWSPh4A"
-                      style={{objectPosition: 'center 72%'}}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0c48a4]/85 via-transparent to-transparent flex items-end p-4 z-10 pointer-events-none">
-                      <span className="text-white text-sm font-semibold">
-                        All-Women Networking: Women in Business
-                      </span>
-                    </div>
-                  </div>
+                  </FadeInUp>
                 </div>
               </div>
             </div>
