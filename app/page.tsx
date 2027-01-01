@@ -548,7 +548,7 @@ export default function Home() {
                   <h2 className="text-3xl md:text-4xl font-black text-[#0c48a4] leading-tight tracking-tight">That’s a wrap for 2026! <span className="text-[#6695fc]">Stay tuned for our next event in February 2027</span></h2>
                   <p className="mt-5 text-[#0c48a4]/80 leading-relaxed max-w-2xl mx-auto">Thank you, Barter Buddies, for an amazing year of learning, networking, and bartering expertise. We’re taking a short break to recharge — and we’ll be back in <strong>February 2027</strong> with fresh topics, inspiring speakers, and the same warm community energy.</p>
                   <p className="mt-3 text-[#0c48a4]/80 leading-relaxed max-w-2xl mx-auto">Want to be the first to know when registration opens? Join our community and mailing list below — see you next year!</p>
-                  <a href="https://join-barter-up.lovable.app" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-[#f9fe8f] text-[#0c48a4] px-8 py-4 font-extrabold hover:bg-[#eff476] active:scale-[0.97] transition-all duration-200">Join Our Community <ArrowRight className="w-5 h-5"/></a>
+                  <a href="https://forms.gle/MDuvvGoTrnQpBMR19" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-[#f9fe8f] text-[#0c48a4] px-8 py-4 font-extrabold hover:bg-[#eff476] active:scale-[0.97] transition-all duration-200">Join Our Community <ArrowRight className="w-5 h-5"/></a>
                 </div>
               </div>
             </FadeInUp>
