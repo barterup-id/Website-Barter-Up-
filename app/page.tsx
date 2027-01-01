@@ -1138,10 +1138,10 @@ export default function Home() {
               <div className="flex flex-col gap-2.5 text-sm text-[#0c48a4]/80">
                 <a
                   className="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-[#6695fc]/20 hover:border-[#6695fc] text-[#0c48a4] transition-all shadow-sm"
-                  href="mailto:barterup.id@gmail.com"
+                  href="mailto:hello@barterup.id"
                 >
                   <Mail className="w-5 h-5 text-[#6695fc]" />
-                  <span className="truncate font-semibold text-xs md:text-sm">barterup.id@gmail.com</span>
+                  <span className="truncate font-semibold text-xs md:text-sm">hello@barterup.id</span>
                 </a>
                 <a
                   className="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-[#6695fc]/20 hover:border-[#6695fc] text-[#0c48a4] transition-all shadow-sm"
