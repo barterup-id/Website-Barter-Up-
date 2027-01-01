@@ -33,8 +33,6 @@ import {
   EASE_OUT,
   FadeInUp,
   CountUp,
-  AnimatedBar,
-  AnimatedRatioDots,
   AnimatedFaqItem,
 } from '@/components/MotionPrimitives';
 
@@ -494,70 +492,45 @@ export default function Home() {
             <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
               {/* 1,000+ Members */}
               <FadeInUp delay={0} className="h-full">
-                <div className="h-full flex flex-col justify-between gap-4 p-6 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
-                  <div className="flex flex-col gap-1.5">
-                    <CountUp to={1000} suffix="+" className="text-4xl md:text-5xl font-black text-[#6695fc] tabular-nums leading-none" />
-                    <span className="text-xs font-extrabold text-[#0c48a4] uppercase tracking-wider mt-1">Members</span>
-                    <p className="text-xs text-[#0c48a4]/75 leading-relaxed">
-                      Diverse professionals and founders across Jabodetabek.
-                    </p>
-                  </div>
+                <div className="h-full flex flex-col gap-1.5 p-6 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
+                  <CountUp to={1000} suffix="+" className="text-4xl md:text-5xl font-black text-[#6695fc] tabular-nums leading-none" />
+                  <span className="text-xs font-extrabold text-[#0c48a4] uppercase tracking-wider mt-1">Members</span>
+                  <p className="text-xs text-[#0c48a4]/75 leading-relaxed">
+                    Diverse professionals and founders across Jabodetabek.
+                  </p>
                 </div>
               </FadeInUp>
 
               {/* 57% Connected post-event */}
               <FadeInUp delay={0.06} className="h-full">
-                <div className="h-full flex flex-col justify-between gap-4 p-6 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
-                  <div className="flex flex-col gap-1.5">
-                    <CountUp to={57} suffix="%" className="text-4xl md:text-5xl font-black text-[#0c48a4] tabular-nums leading-none" />
-                    <span className="text-xs font-extrabold text-[#0c48a4] uppercase tracking-wider mt-1">Post-Event Connections</span>
-                    <p className="text-xs text-[#0c48a4]/75 leading-relaxed">
-                      Connected with fellow participants post-event.
-                    </p>
-                  </div>
-                  <AnimatedBar percent={57} trackClass="bg-[#6695fc]/20" fillClass="bg-[#6695fc]" />
+                <div className="h-full flex flex-col gap-1.5 p-6 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
+                  <CountUp to={57} suffix="%" className="text-4xl md:text-5xl font-black text-[#0c48a4] tabular-nums leading-none" />
+                  <span className="text-xs font-extrabold text-[#0c48a4] uppercase tracking-wider mt-1">Post-Event Connections</span>
+                  <p className="text-xs text-[#0c48a4]/75 leading-relaxed">
+                    Connected with fellow participants post-event.
+                  </p>
                 </div>
               </FadeInUp>
 
               {/* 1 in 2 Teacher & Student */}
               <FadeInUp delay={0.12} className="h-full">
-                <div className="h-full flex flex-col justify-between gap-4 p-6 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
-                  <div className="flex flex-col gap-1.5">
-                    <span className="text-4xl md:text-5xl font-black text-[#ff25af] leading-none">1 in 2</span>
-                    <span className="text-xs font-extrabold text-[#0c48a4] uppercase tracking-wider mt-1">Teacher &amp; Student</span>
-                    <p className="text-xs text-[#0c48a4]/75 leading-relaxed">
-                      Acted as both a teacher and a student — not just sitting and listening, but actually sharing too.
-                    </p>
-                  </div>
-                  <AnimatedRatioDots
-                    filled={1}
-                    total={2}
-                    filledClass="bg-[#ff25af]"
-                    emptyClass="bg-[#ff25af]/20"
-                    label="Two-way sharing"
-                    labelClass="text-[#0c48a4]/70"
-                  />
+                <div className="h-full flex flex-col gap-1.5 p-6 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
+                  <span className="text-4xl md:text-5xl font-black text-[#ff25af] leading-none">1 in 2</span>
+                  <span className="text-xs font-extrabold text-[#0c48a4] uppercase tracking-wider mt-1">Teacher &amp; Student</span>
+                  <p className="text-xs text-[#0c48a4]/75 leading-relaxed">
+                    Acted as both a teacher and a student — not just sitting and listening, but actually sharing too.
+                  </p>
                 </div>
               </FadeInUp>
 
               {/* 1 in 3 Applied immediately */}
               <FadeInUp delay={0.18} className="h-full">
-                <div className="h-full flex flex-col justify-between gap-4 p-6 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
-                  <div className="flex flex-col gap-1.5">
-                    <span className="text-4xl md:text-5xl font-black text-[#0c48a4] leading-none">1 in 3</span>
-                    <span className="text-xs font-extrabold text-[#0c48a4] uppercase tracking-wider mt-1">Applied Immediately</span>
-                    <p className="text-xs text-[#0c48a4]/75 leading-relaxed">
-                      Immediately applied what they learned at work or shared it with their team.
-                    </p>
-                  </div>
-                  <AnimatedRatioDots
-                    filled={1}
-                    total={3}
-                    filledClass="bg-[#0c48a4]"
-                    emptyClass="bg-[#6695fc]/25"
-                    label="Actionable impact"
-                    labelClass="text-[#0c48a4]/70"
-                  />
+                <div className="h-full flex flex-col gap-1.5 p-6 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
+                  <span className="text-4xl md:text-5xl font-black text-[#0c48a4] leading-none">1 in 3</span>
+                  <span className="text-xs font-extrabold text-[#0c48a4] uppercase tracking-wider mt-1">Applied Immediately</span>
+                  <p className="text-xs text-[#0c48a4]/75 leading-relaxed">
+                    Immediately applied what they learned at work or shared it with their team.
+                  </p>
                 </div>
               </FadeInUp>
             </div>
