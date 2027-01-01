@@ -1,7 +1,8 @@
 'use client';
 
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
 import Image from 'next/image';
+import {motion, AnimatePresence, MotionConfig} from 'motion/react';
 import {
   Menu,
   X,
@@ -21,7 +22,6 @@ import {
   Rocket,
   Sparkles,
   Clock,
-  ChevronDown,
   ChevronRight,
   Mail,
   MessageCircle,
@@ -29,11 +29,81 @@ import {
   Linkedin,
 } from 'lucide-react';
 import ArticleReaderModal, {ArticleItem} from '@/components/modals/ArticleReaderModal';
+import {
+  EASE_OUT,
+  FadeInUp,
+  CountUp,
+  AnimatedBar,
+  AnimatedRatioDots,
+  AnimatedFaqItem,
+} from '@/components/MotionPrimitives';
+
+const NAV_ITEMS = [
+  {id: 'tentang', label: 'About Us'},
+  {id: 'cara-kerja', label: 'Why Us'},
+  {id: 'galeri', label: 'Dokumentasi'},
+  {id: 'testimoni', label: 'What They Say'},
+  {id: 'artikel', label: 'Artikel & Insight'},
+  {id: 'faq', label: 'FAQ'},
+];
+
+const ARTICLE_FILTERS = ['Semua Topik', 'Social Commerce', 'Growth & Barter'];
+
+const FAQ_ITEMS = [
+  {
+    question: 'Siapa saja yang boleh bergabung di Barter Up!?',
+    answer:
+      'Siapa saja yang ingin belajar dan bertumbuh! Mulai dari profesional korporat, freelancer, digital marketer, desainer, developer, hingga owner business yang ingin memperluas network dan ilmu.',
+    defaultOpen: true,
+  },
+  {
+    question: 'Bagaimana sistem "barter" expertise di Barter Up!?',
+    answer:
+      'Setiap event Barter Up! ada 1 jam networking session dimana setiap peserta bisa mingle, ngobrol, dan saling tukar kartu nama. Pada event-event tertentu peserta juga bisa request ingin satu table dengan peserta dengan background tertentu agar bisa barter ilmu sesuai harapan mereka.',
+    defaultOpen: false,
+  },
+  {
+    question: 'Apakah saya harus sudah punya bisnis sendiri untuk ikut?',
+    answer:
+      'Sama sekali enggak wajib. Ada beberapa peserta Barter Up! yang bahkan masih sekolah.',
+    defaultOpen: false,
+  },
+  {
+    question: 'Seberapa sering meetup diadakan dan di mana lokasinya?',
+    answer:
+      'Acara networking diadakan setiap 1 kali dalam setiap bulan di area Jakarta pusat atau Jakarta Selatan. Di luar acara networking bulanan, ada juga acara ketemuan khusus untuk member yang sifatnya ocassional.',
+    defaultOpen: false,
+  },
+];
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedArticle, setSelectedArticle] = useState<ArticleItem | null>(null);
   const [articleFilter, setArticleFilter] = useState('Semua Topik');
+  const [activeNav, setActiveNav] = useState('tentang');
+
+  useEffect(() => {
+    const ids = NAV_ITEMS.map((item) => item.id);
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveNav(visible[0].target.id);
+        }
+      },
+      {rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6]}
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   const articlesData: (ArticleItem & {filterCategory: string; thumbnail: string; keywords: string[]})[] = [
     {
@@ -140,7 +210,7 @@ export default function Home() {
       : articlesData.filter((a) => a.filterCategory === articleFilter);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       {/* TOP BANNER */}
       <header className="fixed top-0 inset-x-0 z-50">
         <div className="bg-[#6695fc] text-white border-b border-[#6695fc]/20 px-4 py-2 flex items-center justify-center gap-2 shadow-sm text-center text-xs md:text-sm font-semibold"></div>
@@ -160,41 +230,47 @@ export default function Home() {
               />
             </a>
             
-            <nav className="hidden lg:flex items-center gap-1.5 bg-[#f2f6ff] p-1.5 rounded-2xl border border-[#6695fc]/20">
-              <a className="px-3 py-2 transition-all bg-[#6695fc] text-white font-bold rounded-xl shadow-sm text-sm" href="#tentang">
-                About Us
-              </a>
-              <a className="px-3 py-2 rounded-xl text-[#0c48a4]/80 font-medium text-sm transition-all hover:bg-white hover:text-[#6695fc]" href="#cara-kerja">
-                How We Roll
-              </a>
-              <a className="px-3 py-2 rounded-xl text-[#0c48a4]/80 font-medium text-sm transition-all hover:bg-white hover:text-[#6695fc]" href="#galeri">
-                Dokumentasi
-              </a>
-              <a className="px-3 py-2 rounded-xl text-[#0c48a4]/80 font-medium text-sm transition-all hover:bg-white hover:text-[#6695fc]" href="#jadwal">
-                What They Say
-              </a>
-              <a className="px-3 py-2 rounded-xl text-[#0c48a4]/80 font-medium text-sm transition-all hover:bg-white hover:text-[#6695fc]" href="#artikel">
-                Artikel &amp; Insight
-              </a>
-              <a className="px-3 py-2 rounded-xl text-[#0c48a4]/80 font-medium text-sm transition-all hover:bg-white hover:text-[#6695fc]" href="#faq">
-                FAQ
-              </a>
+            <nav className="hidden lg:flex items-center gap-1 bg-[#f2f6ff] p-1.5 rounded-2xl border border-[#6695fc]/20">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeNav === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={() => setActiveNav(item.id)}
+                    className={`relative px-3.5 py-2 rounded-xl text-sm transition-colors duration-200 ${
+                      isActive
+                        ? 'text-white font-bold'
+                        : 'text-[#0c48a4]/80 font-medium hover:text-[#6695fc]'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="active-nav-pill"
+                        transition={{type: 'spring', stiffness: 420, damping: 34}}
+                        className="absolute inset-0 bg-[#6695fc] rounded-xl shadow-sm"
+                      />
+                    )}
+                    <span className="relative z-10">{item.label}</span>
+                  </a>
+                );
+              })}
             </nav>
 
             <div className="flex items-center gap-3">
               <a
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#6695fc] text-white font-bold text-xs sm:px-4 sm:py-2.5 sm:text-sm lg:gap-2 lg:px-5 lg:py-2.5 shadow-lg shadow-[#6695fc]/30 hover:bg-[#0c48a4] hover:-translate-y-0.5 active:translate-y-0 transition-all border border-[#6695fc]"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#6695fc] text-white font-bold text-xs sm:px-4 sm:py-2.5 sm:text-sm lg:gap-2 lg:px-5 lg:py-2.5 shadow-lg shadow-[#6695fc]/30 hover:bg-[#0c48a4] hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-200 border border-[#6695fc]"
                 href="https://wa.link/5ta2ei"
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                <span>You have a question? 💬</span>
+                <span>You have a question?</span>
               </a>
 
               {/* Mobile menu toggle */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-2 text-[#0c48a4] hover:bg-[#f2f6ff] rounded-xl border border-[#6695fc]/20"
+                className="lg:hidden p-2 text-[#0c48a4] hover:bg-[#f2f6ff] rounded-xl border border-[#6695fc]/20 active:scale-95 transition-transform"
                 aria-label="Toggle Navigation Menu"
               >
                 {mobileMenuOpen ? (
@@ -207,73 +283,42 @@ export default function Home() {
           </div>
 
           {/* Mobile dropdown menu */}
-          {mobileMenuOpen && (
-            <div className="lg:hidden border-t border-[#6695fc]/20 bg-white px-4 py-3 space-y-1 shadow-lg">
-              <a
-                className="block px-3 py-2 rounded-lg text-[#0c48a4] font-bold text-sm bg-[#f2f6ff]"
-                href="#tentang"
-                onClick={() => setMobileMenuOpen(false)}
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <motion.div
+                initial={{height: 0, opacity: 0}}
+                animate={{height: 'auto', opacity: 1}}
+                exit={{height: 0, opacity: 0}}
+                transition={{duration: 0.22, ease: EASE_OUT}}
+                className="lg:hidden overflow-hidden border-t border-[#6695fc]/20 bg-white shadow-lg"
               >
-                About Us
-              </a>
-              <a
-                className="block px-3 py-2 rounded-lg text-[#0c48a4]/80 font-medium text-sm hover:bg-[#f2f6ff]"
-                href="#cara-kerja"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                How We Roll
-              </a>
-              <a
-                className="block px-3 py-2 rounded-lg text-[#0c48a4]/80 font-medium text-sm hover:bg-[#f2f6ff]"
-                href="#galeri"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Dokumentasi
-              </a>
-              <a
-                className="block px-3 py-2 rounded-lg text-[#0c48a4]/80 font-medium text-sm hover:bg-[#f2f6ff]"
-                href="#jadwal"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                What They Say
-              </a>
-              <a
-                className="block px-3 py-2 rounded-lg text-[#0c48a4]/80 font-medium text-sm hover:bg-[#f2f6ff]"
-                href="#artikel"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Artikel &amp; Insight
-              </a>
-              <a
-                className="block px-3 py-2 rounded-lg text-[#0c48a4]/80 font-medium text-sm hover:bg-[#f2f6ff]"
-                href="#faq"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                FAQ
-              </a>
-            </div>
-          )}
+                <div className="px-4 py-3 space-y-1">
+                  {NAV_ITEMS.map((item) => (
+                    <a
+                      key={item.id}
+                      className={`block px-3 py-2 rounded-lg text-sm transition-colors ${
+                        activeNav === item.id
+                          ? 'text-[#0c48a4] font-bold bg-[#f2f6ff]'
+                          : 'text-[#0c48a4]/80 font-medium hover:bg-[#f2f6ff]'
+                      }`}
+                      href={`#${item.id}`}
+                      onClick={() => {
+                        setActiveNav(item.id);
+                        setMobileMenuOpen(false);
+                      }}
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </header>
 
       <main className="w-full pt-28">
         <div className="flex flex-col w-full">
-          {/* UPCOMING EVENT */}
-          <section id="upcoming-event" className="px-4 md:px-8 py-10 md:py-16 bg-[#f2f6ff]">
-            <div className="max-w-7xl mx-auto rounded-[2rem] overflow-hidden bg-white border border-[#6695fc]/20 shadow-[0_16px_40px_rgba(12,72,164,0.10)]">
-              <div className="bg-[#0c48a4] text-white px-6 py-4 md:px-10 flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex rounded-full bg-[#f9fe8f] text-[#0c48a4] px-4 py-2 text-xs font-extrabold uppercase tracking-wide">See You in February 2027</span>
-                <span className="text-sm font-semibold">Barter Up! Networking Events</span>
-              </div>
-              <div className="p-6 md:p-10 lg:p-12 text-center">
-                <h2 className="text-3xl md:text-4xl font-black text-[#0c48a4] leading-tight tracking-tight">That’s a wrap for 2026! <span className="text-[#6695fc]">Stay tuned for our next event in February 2027</span> ✨</h2>
-                <p className="mt-5 text-[#0c48a4]/80 leading-relaxed max-w-2xl mx-auto">Thank you, Barter Buddies, for an amazing year of learning, networking, and bartering expertise. We’re taking a short break to recharge — and we’ll be back in <strong>February 2027</strong> with fresh topics, inspiring speakers, and the same warm community energy.</p>
-                <p className="mt-3 text-[#0c48a4]/80 leading-relaxed max-w-2xl mx-auto">Want to be the first to know when registration opens? Join our community and mailing list below — see you next year! 💛</p>
-                <a href="https://join-barter-up.lovable.app" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-[#f9fe8f] text-[#0c48a4] px-8 py-4 font-extrabold hover:bg-[#eff476] transition-colors">Join Our Community <ArrowRight className="w-5 h-5"/></a>
-              </div>
-            </div>
-          </section>
-
           {/* HERO SECTION */}
           <section
             className="relative w-full overflow-hidden px-4 md:px-8 lg:px-12 py-12 lg:py-20 bg-gradient-to-b from-[#f2f6ff] to-[#ffffff]"
@@ -287,12 +332,24 @@ export default function Home() {
               {/* Left Column */}
               <div className="lg:col-span-7 flex flex-col items-start gap-5 z-10">
                 {/* Neo-Playful Badge */}
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f9fe8f] text-[#0c48a4] text-xs uppercase tracking-wider font-extrabold border border-[#0c48a4]/20 shadow-sm transform -rotate-1">
+                <motion.div
+                  initial={{opacity: 0, y: 10}}
+                  whileInView={{opacity: 1, y: 0}}
+                  viewport={{once: true}}
+                  transition={{duration: 0.32, ease: EASE_OUT}}
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f9fe8f] text-[#0c48a4] text-xs uppercase tracking-wider font-extrabold border border-[#0c48a4]/20 shadow-sm transform -rotate-1"
+                >
                   <span className="w-2.5 h-2.5 rounded-full bg-[#ff25af] animate-ping"></span>
                   <span>est. 2024 • 1,000+ MEMBERS from diverse sectors</span>
-                </div>
+                </motion.div>
 
-                <h1 className="text-[30px] sm:text-4xl md:text-5xl lg:text-[54px] font-black text-[#0c48a4] tracking-tight leading-[1.15]">
+                <motion.h1
+                  initial={{opacity: 0, y: 14}}
+                  whileInView={{opacity: 1, y: 0}}
+                  viewport={{once: true}}
+                  transition={{duration: 0.38, delay: 0.06, ease: EASE_OUT}}
+                  className="text-[30px] sm:text-4xl md:text-5xl lg:text-[54px] font-black text-[#0c48a4] tracking-tight leading-[1.15]"
+                >
                   <span className="block whitespace-nowrap">Cross-Industry Learning.</span>
                   <span className="block whitespace-nowrap">Expand Network.</span>
                   <span className="relative inline-block whitespace-nowrap text-[#6695fc] mt-1">
@@ -304,37 +361,53 @@ export default function Home() {
                       viewBox="0 0 300 12"
                       xmlns="http://www.w3.org/2000/svg"
                     >
-                      <path
+                      <motion.path
                         d="M2.5 9.5C65.5 2.5 145.5 2.5 297.5 7.5"
                         stroke="currentColor"
                         strokeLinecap="round"
                         strokeWidth="5"
-                      ></path>
+                        initial={{pathLength: 0, opacity: 0}}
+                        whileInView={{pathLength: 1, opacity: 1}}
+                        viewport={{once: true}}
+                        transition={{duration: 0.6, delay: 0.32, ease: EASE_OUT}}
+                      />
                     </svg>
                   </span>
-                </h1>
+                </motion.h1>
 
-                <div className="text-base md:text-lg text-[#0c48a4]/80 max-w-2xl font-normal leading-relaxed">
+                <motion.div
+                  initial={{opacity: 0, y: 12}}
+                  whileInView={{opacity: 1, y: 0}}
+                  viewport={{once: true}}
+                  transition={{duration: 0.36, delay: 0.12, ease: EASE_OUT}}
+                  className="text-base md:text-lg text-[#0c48a4]/80 max-w-2xl font-normal leading-relaxed"
+                >
                   Barter Up! is a collaborative&nbsp;
                   <span style={{fontSize: '1.125rem'}}>
                     peer-to-peer learning &amp; networking community that empowers professionals and SMEs to upskill through cross-industry expertise exchange. If you love meeting new people while learning a new skill, you come to the right place!
                   </span>
-                </div>
+                </motion.div>
 
                 {/* CTAs */}
-                <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-4 pt-1 w-full sm:w-auto">
+                <motion.div
+                  initial={{opacity: 0, y: 12}}
+                  whileInView={{opacity: 1, y: 0}}
+                  viewport={{once: true}}
+                  transition={{duration: 0.36, delay: 0.18, ease: EASE_OUT}}
+                  className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-4 pt-1 w-full sm:w-auto"
+                >
                   <a
-                    className="inline-flex min-h-[92px] items-center justify-center gap-2 px-3 py-3 rounded-2xl bg-[#6695fc] text-white font-bold text-xs text-center leading-tight tracking-wide shadow-xl shadow-[#6695fc]/35 hover:bg-[#0c48a4] hover:-translate-y-0.5 active:translate-y-0 transition-all border border-[#6695fc] sm:min-h-0 sm:gap-3 sm:px-7 sm:py-4 sm:text-sm sm:text-left"
+                    className="inline-flex min-h-[92px] items-center justify-center gap-2 px-3 py-3 rounded-2xl bg-[#6695fc] text-white font-bold text-xs text-center leading-tight tracking-wide shadow-xl shadow-[#6695fc]/35 hover:bg-[#0c48a4] hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-200 border border-[#6695fc] sm:min-h-0 sm:gap-3 sm:px-7 sm:py-4 sm:text-sm sm:text-left"
                     href="https://forms.gle/MDuvvGoTrnQpBMR19"
                     rel="noopener noreferrer"
                     target="_blank"
                   >
-                    <span>Join Our Community&nbsp;👊</span>
+                    <span>Join Our Community</span>
                     <ArrowRight className="w-[18px] h-[18px]" />
                   </a>
 
                   <a
-                    className="inline-flex min-h-[92px] items-center justify-center gap-2 px-3 py-3 rounded-2xl bg-[#f9fe8f] text-[#0c48a4] font-bold text-xs text-center leading-tight hover:bg-[#eff476] transition-all shadow-md border border-[#0c48a4]/20 hover:-translate-y-0.5 sm:min-h-0 sm:px-6 sm:py-4 sm:text-sm sm:text-left"
+                    className="inline-flex min-h-[92px] items-center justify-center gap-2 px-3 py-3 rounded-2xl bg-[#f9fe8f] text-[#0c48a4] font-bold text-xs text-center leading-tight hover:bg-[#eff476] active:scale-[0.97] transition-all duration-200 shadow-md border border-[#0c48a4]/20 hover:-translate-y-0.5 sm:min-h-0 sm:px-6 sm:py-4 sm:text-sm sm:text-left"
                     href="https://wa.link/yfqox4"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -342,10 +415,16 @@ export default function Home() {
                     <Calendar className="w-5 h-5 text-[#0c48a4]" />
                     <span>Check Next Networking Event</span>
                   </a>
-                </div>
+                </motion.div>
 
                 {/* Social proof strip */}
-                <div className="flex items-center gap-3 pt-2">
+                <motion.div
+                  initial={{opacity: 0, y: 10}}
+                  whileInView={{opacity: 1, y: 0}}
+                  viewport={{once: true}}
+                  transition={{duration: 0.34, delay: 0.24, ease: EASE_OUT}}
+                  className="flex items-center gap-3 pt-2"
+                >
                   <div className="flex -space-x-2">
                     <div className="w-9 h-9 rounded-full bg-[#6695fc] text-white flex items-center justify-center font-bold text-xs shadow-sm border-2 border-white">
                       FD
@@ -363,11 +442,17 @@ export default function Home() {
                   <p className="text-sm text-[#0c48a4]/80">
                     <strong className="text-[#0c48a4] font-bold">1,000+ Founders &amp; Professionals</strong>&nbsp;members across Jabodetabek.
                   </p>
-                </div>
+                </motion.div>
               </div>
 
               {/* Right Column: Hero Showcase Photo with Neo Badges */}
-              <div className="lg:col-span-5 relative w-full flex justify-center items-center mt-6 lg:mt-0">
+              <motion.div
+                initial={{opacity: 0, scale: 0.96, y: 14}}
+                whileInView={{opacity: 1, scale: 1, y: 0}}
+                viewport={{once: true}}
+                transition={{duration: 0.44, delay: 0.14, ease: EASE_OUT}}
+                className="lg:col-span-5 relative w-full flex justify-center items-center mt-6 lg:mt-0"
+              >
                 <div className="relative w-full max-w-md lg:max-w-none">
                   <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-[#6695fc]/30 group bg-white">
                     <div className="relative w-full h-[380px] sm:h-[440px]">
@@ -400,139 +485,100 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </div>
           </section>
 
           {/* STATS & IMPACT METRICS STRIP */}
-          <section className="w-full bg-[#f2f6ff] py-12 px-4 md:px-8 lg:px-12 border-y border-[#6695fc]/20">
-            <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 text-center">
-              <div className="flex flex-col items-center gap-1 p-5 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 transition-transform">
-                <span className="text-4xl md:text-5xl font-black text-[#6695fc]">1,000+</span>
-                <span className="text-sm font-bold text-[#0c48a4] uppercase tracking-wider">Members</span>
-                <span className="text-xs text-[#0c48a4]/70">Diversed professionals and founders</span>
-              </div>
-              <div className="flex flex-col items-center gap-1 p-5 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 transition-transform">
-                <span className="text-4xl md:text-5xl font-black text-[#0c48a4]">15+</span>
-                <span className="text-sm font-bold text-[#0c48a4] uppercase tracking-wider">Monthly Editions</span>
-                <span className="text-xs text-[#0c48a4]/70">Consistently Hosted in 2024-2025</span>
-              </div>
-              <div className="flex flex-col items-center gap-1 p-5 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 transition-transform">
-                <span className="text-4xl md:text-5xl font-black text-[#ff25af]">15+</span>
-                <span className="text-sm font-bold text-[#0c48a4] uppercase tracking-wider">Industry Mentors</span>
-                <span className="text-xs text-[#0c48a4]/70">With 7+ Years Experience</span>
-              </div>
-              <div className="flex flex-col items-center gap-1 p-5 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 transition-transform">
-                <span className="text-4xl md:text-5xl font-black text-[#0c48a4]">12+</span>
-                <span className="text-sm font-bold text-[#0c48a4] uppercase tracking-wider">Partners</span>
-                <span className="text-xs text-[#0c48a4]/70">From UMKM, venue, and media</span>
-              </div>
+          <section className="w-full bg-[#f2f6ff] py-12 px-4 md:px-8 lg:px-12 border-y border-[#6695fc]/20" id="impact">
+            <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+              {/* 1,000+ Members */}
+              <FadeInUp delay={0} className="h-full">
+                <div className="h-full flex flex-col justify-between gap-4 p-6 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
+                  <div className="flex flex-col gap-1.5">
+                    <CountUp to={1000} suffix="+" className="text-4xl md:text-5xl font-black text-[#6695fc] tabular-nums leading-none" />
+                    <span className="text-xs font-extrabold text-[#0c48a4] uppercase tracking-wider mt-1">Members</span>
+                    <p className="text-xs text-[#0c48a4]/75 leading-relaxed">
+                      Diverse professionals and founders across Jabodetabek.
+                    </p>
+                  </div>
+                </div>
+              </FadeInUp>
+
+              {/* 57% Connected post-event */}
+              <FadeInUp delay={0.06} className="h-full">
+                <div className="h-full flex flex-col justify-between gap-4 p-6 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
+                  <div className="flex flex-col gap-1.5">
+                    <CountUp to={57} suffix="%" className="text-4xl md:text-5xl font-black text-[#0c48a4] tabular-nums leading-none" />
+                    <span className="text-xs font-extrabold text-[#0c48a4] uppercase tracking-wider mt-1">Post-Event Connections</span>
+                    <p className="text-xs text-[#0c48a4]/75 leading-relaxed">
+                      Connected with fellow participants post-event.
+                    </p>
+                  </div>
+                  <AnimatedBar percent={57} trackClass="bg-[#6695fc]/20" fillClass="bg-[#6695fc]" />
+                </div>
+              </FadeInUp>
+
+              {/* 1 in 2 Teacher & Student */}
+              <FadeInUp delay={0.12} className="h-full">
+                <div className="h-full flex flex-col justify-between gap-4 p-6 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
+                  <div className="flex flex-col gap-1.5">
+                    <span className="text-4xl md:text-5xl font-black text-[#ff25af] leading-none">1 in 2</span>
+                    <span className="text-xs font-extrabold text-[#0c48a4] uppercase tracking-wider mt-1">Teacher &amp; Student</span>
+                    <p className="text-xs text-[#0c48a4]/75 leading-relaxed">
+                      Acted as both a teacher and a student — not just sitting and listening, but actually sharing too.
+                    </p>
+                  </div>
+                  <AnimatedRatioDots
+                    filled={1}
+                    total={2}
+                    filledClass="bg-[#ff25af]"
+                    emptyClass="bg-[#ff25af]/20"
+                    label="Two-way sharing"
+                    labelClass="text-[#0c48a4]/70"
+                  />
+                </div>
+              </FadeInUp>
+
+              {/* 1 in 3 Applied immediately */}
+              <FadeInUp delay={0.18} className="h-full">
+                <div className="h-full flex flex-col justify-between gap-4 p-6 rounded-2xl bg-white shadow-sm border border-[#6695fc]/20 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
+                  <div className="flex flex-col gap-1.5">
+                    <span className="text-4xl md:text-5xl font-black text-[#0c48a4] leading-none">1 in 3</span>
+                    <span className="text-xs font-extrabold text-[#0c48a4] uppercase tracking-wider mt-1">Applied Immediately</span>
+                    <p className="text-xs text-[#0c48a4]/75 leading-relaxed">
+                      Immediately applied what they learned at work or shared it with their team.
+                    </p>
+                  </div>
+                  <AnimatedRatioDots
+                    filled={1}
+                    total={3}
+                    filledClass="bg-[#0c48a4]"
+                    emptyClass="bg-[#6695fc]/25"
+                    label="Actionable impact"
+                    labelClass="text-[#0c48a4]/70"
+                  />
+                </div>
+              </FadeInUp>
             </div>
           </section>
 
-          {/* REAL MEMBER IMPACT BENTO (2x2) */}
-          <section className="w-full py-16 lg:py-20 px-4 md:px-8 lg:px-12 bg-white border-b border-[#6695fc]/15" id="impact">
-            <div className="max-w-7xl mx-auto flex flex-col gap-10">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div className="flex flex-col items-start gap-3 max-w-2xl">
-                  <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#f9fe8f] text-[#0c48a4] text-xs font-extrabold uppercase tracking-wider border border-[#0c48a4]/15">
-                    Real Member Impact
-                  </span>
-                  <h2 className="text-3xl md:text-4xl font-extrabold text-[#0c48a4] tracking-tight leading-snug">
-                    What Actually Happens at Barter Up!
-                  </h2>
+          {/* UPCOMING EVENT */}
+          <section id="upcoming-event" className="px-4 md:px-8 py-12 md:py-16 bg-white border-b border-[#6695fc]/15">
+            <FadeInUp>
+              <div className="max-w-7xl mx-auto rounded-[2rem] overflow-hidden bg-white border border-[#6695fc]/20 shadow-[0_16px_40px_rgba(12,72,164,0.10)]">
+                <div className="bg-[#0c48a4] text-white px-6 py-4 md:px-10 flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex rounded-full bg-[#f9fe8f] text-[#0c48a4] px-4 py-2 text-xs font-extrabold uppercase tracking-wide">See You in February 2027</span>
+                  <span className="text-sm font-semibold">Barter Up! Networking Events</span>
+                </div>
+                <div className="p-6 md:p-10 lg:p-12 text-center">
+                  <h2 className="text-3xl md:text-4xl font-black text-[#0c48a4] leading-tight tracking-tight">That’s a wrap for 2026! <span className="text-[#6695fc]">Stay tuned for our next event in February 2027</span></h2>
+                  <p className="mt-5 text-[#0c48a4]/80 leading-relaxed max-w-2xl mx-auto">Thank you, Barter Buddies, for an amazing year of learning, networking, and bartering expertise. We’re taking a short break to recharge — and we’ll be back in <strong>February 2027</strong> with fresh topics, inspiring speakers, and the same warm community energy.</p>
+                  <p className="mt-3 text-[#0c48a4]/80 leading-relaxed max-w-2xl mx-auto">Want to be the first to know when registration opens? Join our community and mailing list below — see you next year!</p>
+                  <a href="https://join-barter-up.lovable.app" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-[#f9fe8f] text-[#0c48a4] px-8 py-4 font-extrabold hover:bg-[#eff476] active:scale-[0.97] transition-all duration-200">Join Our Community <ArrowRight className="w-5 h-5"/></a>
                 </div>
               </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
-                {/* 65% — Cross-Industry (Periwinkle Card) */}
-                <div className="flex flex-col justify-between gap-6 p-7 md:p-8 rounded-3xl bg-[#6695fc] text-white shadow-md hover:-translate-y-0.5 hover:shadow-xl transition-all">
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="text-5xl md:text-6xl font-black tracking-tight text-[#f9fe8f] leading-none">
-                      65%
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-white/20 text-white text-[11px] font-extrabold uppercase tracking-wider">
-                      Cross-Industry
-                    </span>
-                  </div>
-                  <p className="text-base md:text-lg font-semibold leading-snug max-w-md">
-                    Got their most insightful takeaway from someone outside their own field.
-                  </p>
-                  <div className="w-full h-2 rounded-full bg-white/25 overflow-hidden">
-                    <div className="h-full rounded-full bg-[#f9fe8f]" style={{width: '65%'}} />
-                  </div>
-                </div>
-
-                {/* 57% — Post-Event (Ice Blue Card) */}
-                <div className="flex flex-col justify-between gap-6 p-7 md:p-8 rounded-3xl bg-[#f2f6ff] text-[#0c48a4] border border-[#6695fc]/25 hover:-translate-y-0.5 hover:shadow-lg transition-all">
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="text-5xl md:text-6xl font-black tracking-tight text-[#0c48a4] leading-none">
-                      57%
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-[#6695fc]/15 text-[#0c48a4] text-[11px] font-extrabold uppercase tracking-wider">
-                      Post-Event
-                    </span>
-                  </div>
-                  <div>
-                    <p className="text-base md:text-lg font-semibold leading-snug max-w-md">
-                      Connected with fellow participants post-event.
-                    </p>
-                    <p className="text-sm text-[#0c48a4]/75 mt-1.5 leading-relaxed">
-                      Conversations that turned into collaborations, career chats, and new peers across Jakarta.
-                    </p>
-                  </div>
-                  <div className="w-full h-2 rounded-full bg-[#6695fc]/20 overflow-hidden">
-                    <div className="h-full rounded-full bg-[#6695fc]" style={{width: '57%'}} />
-                  </div>
-                </div>
-
-                {/* 1 in 2 — Teacher & Student (White Card with Pink Accent) */}
-                <div className="flex flex-col justify-between gap-6 p-7 md:p-8 rounded-3xl bg-white text-[#0c48a4] border border-[#6695fc]/25 shadow-sm hover:-translate-y-0.5 hover:shadow-lg transition-all">
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="text-5xl md:text-6xl font-black tracking-tight text-[#ff25af] leading-none">
-                      1 in 2
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-[#ff25af]/10 text-[#ff25af] text-[11px] font-extrabold uppercase tracking-wider">
-                      Active Barter
-                    </span>
-                  </div>
-                  <div>
-                    <p className="text-base md:text-lg font-semibold leading-snug max-w-md">
-                      Acted as both a teacher and a student.
-                    </p>
-                    <p className="text-sm text-[#0c48a4]/75 mt-1.5 leading-relaxed">
-                      Not just sitting and listening, but actually sharing too!
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2.5" aria-hidden="true">
-                    <span className="w-6 h-6 rounded-full bg-[#ff25af]" />
-                    <span className="w-6 h-6 rounded-full bg-[#ff25af]/20" />
-                    <span className="text-xs font-bold text-[#0c48a4]/75 ml-1">50% two-way sharing</span>
-                  </div>
-                </div>
-
-                {/* 1 in 3 — Applied Immediately (Deep Royal Blue Card) */}
-                <div className="flex flex-col justify-between gap-6 p-7 md:p-8 rounded-3xl bg-[#0c48a4] text-white shadow-md hover:-translate-y-0.5 hover:shadow-xl transition-all">
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="text-5xl md:text-6xl font-black tracking-tight text-[#f9fe8f] leading-none">
-                      1 in 3
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-[#f9fe8f]/15 text-[#f9fe8f] text-[11px] font-extrabold uppercase tracking-wider">
-                      Actionable
-                    </span>
-                  </div>
-                  <p className="text-base md:text-lg font-semibold leading-snug max-w-md">
-                    Immediately applied what they learned at work or shared it with their team.
-                  </p>
-                  <div className="flex items-center gap-2.5" aria-hidden="true">
-                    <span className="w-6 h-6 rounded-full bg-[#f9fe8f]" />
-                    <span className="w-6 h-6 rounded-full bg-white/20" />
-                    <span className="w-6 h-6 rounded-full bg-white/20" />
-                    <span className="text-xs font-bold text-white/80 ml-1">Immediate real-world impact</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+            </FadeInUp>
           </section>
 
           {/* WHAT IS BARTER UP? (THE 4 CORE PILLARS) */}
@@ -737,7 +783,7 @@ export default function Home() {
           </section>
 
           {/* MEMBER VOICES & TESTIMONIALS */}
-          <section className="w-full py-16 lg:py-24 px-4 md:px-8 lg:px-12 bg-white">
+          <section className="w-full py-16 lg:py-24 px-4 md:px-8 lg:px-12 bg-white" id="testimoni">
             <div className="max-w-7xl mx-auto flex flex-col gap-12">
               <div className="text-center max-w-2xl mx-auto flex flex-col gap-2 mb-2">
                 <span className="text-xs uppercase text-[#6695fc] font-black tracking-widest">
@@ -868,81 +914,81 @@ export default function Home() {
                   </p>
                 </div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <button
-                    onClick={() => setArticleFilter('Semua Topik')}
-                    className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
-                      articleFilter === 'Semua Topik'
-                        ? 'bg-[#f2f6ff] text-[#0c48a4] border-[#6695fc]/20'
-                        : 'bg-white text-[#0c48a4]/70 hover:text-[#6695fc] border-[#6695fc]/15'
-                    }`}
-                  >
-                    Semua Topik
-                  </button>
-                  <button
-                    onClick={() => setArticleFilter('Social Commerce')}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
-                      articleFilter === 'Social Commerce'
-                        ? 'bg-[#f2f6ff] text-[#0c48a4] font-bold border-[#6695fc]/20'
-                        : 'bg-white text-[#0c48a4]/70 hover:text-[#6695fc] border-[#6695fc]/15'
-                    }`}
-                  >
-                    Social Commerce
-                  </button>
-                  <button
-                    onClick={() => setArticleFilter('Growth & Barter')}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
-                      articleFilter === 'Growth & Barter'
-                        ? 'bg-[#f2f6ff] text-[#0c48a4] font-bold border-[#6695fc]/20'
-                        : 'bg-white text-[#0c48a4]/70 hover:text-[#6695fc] border-[#6695fc]/15'
-                    }`}
-                  >
-                    Growth &amp; Barter
-                  </button>
+                  {ARTICLE_FILTERS.map((filter) => {
+                    const isSelected = articleFilter === filter;
+                    return (
+                      <button
+                        key={filter}
+                        onClick={() => setArticleFilter(filter)}
+                        className={`relative px-3.5 py-1.5 rounded-full text-xs border transition-colors duration-200 cursor-pointer active:scale-[0.97] ${
+                          isSelected
+                            ? 'text-[#0c48a4] font-bold border-[#6695fc]/25'
+                            : 'bg-white text-[#0c48a4]/70 font-medium hover:text-[#6695fc] border-[#6695fc]/15'
+                        }`}
+                      >
+                        {isSelected && (
+                          <motion.span
+                            layoutId="active-article-filter"
+                            transition={{type: 'spring', stiffness: 420, damping: 34}}
+                            className="absolute inset-0 bg-[#f2f6ff] rounded-full"
+                          />
+                        )}
+                        <span className="relative z-10">{filter}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {filteredArticles.map((article) => (
-                  <article
-                    key={article.id}
-                    onClick={() => setSelectedArticle(article)}
-                    className="flex flex-col justify-between overflow-hidden rounded-3xl bg-[#f2f6ff] border border-[#6695fc]/25 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all group cursor-pointer"
-                  >
-                    <div className="relative w-full aspect-[16/9] overflow-hidden bg-white">
-                      <Image src={article.thumbnail} alt={'Ilustrasi ' + article.title} fill className="object-cover group-hover:scale-[1.02] transition-transform duration-300" sizes="(max-width: 768px) 100vw, 33vw" />
-                    </div>
-                    <div className="flex flex-col gap-4 p-6 sm:p-7 pb-0 sm:pb-0">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${article.categoryTheme}`}>
-                          {article.category}
-                        </span>
-                        <span className="text-xs font-medium text-[#0c48a4]/70 flex items-center gap-1">
-                          <Clock className="w-3.5 h-3.5 text-[#6695fc]" />
-                          {article.readTime}
+              <motion.div layout className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <AnimatePresence mode="popLayout">
+                  {filteredArticles.map((article) => (
+                    <motion.article
+                      layout
+                      key={article.id}
+                      initial={{opacity: 0, scale: 0.96, y: 10}}
+                      animate={{opacity: 1, scale: 1, y: 0}}
+                      exit={{opacity: 0, scale: 0.96, y: 6}}
+                      transition={{duration: 0.24, ease: EASE_OUT}}
+                      onClick={() => setSelectedArticle(article)}
+                      className="flex flex-col justify-between overflow-hidden rounded-3xl bg-[#f2f6ff] border border-[#6695fc]/25 shadow-sm hover:shadow-lg hover:-translate-y-1 active:scale-[0.99] transition-all duration-200 group cursor-pointer"
+                    >
+                      <div className="relative w-full aspect-[16/9] overflow-hidden bg-white">
+                        <Image src={article.thumbnail} alt={'Ilustrasi ' + article.title} fill className="object-cover group-hover:scale-[1.03] transition-transform duration-300" sizes="(max-width: 768px) 100vw, 33vw" />
+                      </div>
+                      <div className="flex flex-col gap-4 p-6 sm:p-7 pb-0 sm:pb-0">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${article.categoryTheme}`}>
+                            {article.category}
+                          </span>
+                          <span className="text-xs font-medium text-[#0c48a4]/70 flex items-center gap-1">
+                            <Clock className="w-3.5 h-3.5 text-[#6695fc]" />
+                            {article.readTime}
+                          </span>
+                        </div>
+                        <h3 className="text-lg md:text-xl font-bold text-[#0c48a4] leading-snug group-hover:text-[#6695fc] transition-colors">
+                          {article.title}
+                        </h3>
+                        <p className="text-sm text-[#0c48a4]/75 leading-relaxed">
+                          {article.summary}
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          {article.keywords.map((keyword) => (
+                            <span key={keyword} className="px-2.5 py-1 rounded-full bg-white/80 border border-[#6695fc]/15 text-[11px] font-medium text-[#0c48a4]/75">{keyword}</span>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="mx-6 sm:mx-7 mb-6 sm:mb-7 mt-6 pt-4 border-t border-[#6695fc]/15 flex items-center justify-between">
+                        <span className="text-xs font-semibold text-[#0c48a4]/80">{article.author}</span>
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#6695fc] group-hover:text-[#0c48a4] transition-colors">
+                          Baca Selengkapnya
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                         </span>
                       </div>
-                      <h3 className="text-lg md:text-xl font-bold text-[#0c48a4] leading-snug group-hover:text-[#6695fc] transition-colors">
-                        {article.title}
-                      </h3>
-                      <p className="text-sm text-[#0c48a4]/75 leading-relaxed">
-                        {article.summary}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {article.keywords.map((keyword) => (
-                          <span key={keyword} className="px-2.5 py-1 rounded-full bg-white/80 border border-[#6695fc]/15 text-[11px] font-medium text-[#0c48a4]/75">{keyword}</span>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="mx-6 sm:mx-7 mb-6 sm:mb-7 mt-6 pt-4 border-t border-[#6695fc]/15 flex items-center justify-between">
-                      <span className="text-xs font-semibold text-[#0c48a4]/80">{article.author}</span>
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-[#6695fc] group-hover:text-[#0c48a4] transition-colors">
-                        Baca Selengkapnya
-                        <ArrowRight className="w-4 h-4" />
-                      </span>
-                    </div>
-                  </article>
-                ))}
-              </div>
+                    </motion.article>
+                  ))}
+                </AnimatePresence>
+              </motion.div>
 
               <div className="flex justify-center pt-2">
                 <button
@@ -959,147 +1005,21 @@ export default function Home() {
           {/* FAQ ACCORDION */}
           <section className="w-full py-16 lg:py-20 px-4 md:px-8 lg:px-12 bg-[#f2f6ff] border-y border-[#6695fc]/20" id="faq">
             <div className="max-w-4xl mx-auto flex flex-col gap-10">
-              <div className="text-center flex flex-col gap-2">
-                <span className="text-xs uppercase text-[#6695fc] font-black tracking-widest">Questions</span>
-                <h2 className="text-3xl md:text-4xl font-extrabold text-[#0c48a4] tracking-tight">FAQ</h2>
-              </div>
+              <FadeInUp>
+                <div className="text-center flex flex-col gap-2">
+                  <span className="text-xs uppercase text-[#6695fc] font-black tracking-widest">Questions</span>
+                  <h2 className="text-3xl md:text-4xl font-extrabold text-[#0c48a4] tracking-tight">FAQ</h2>
+                </div>
+              </FadeInUp>
               <div className="flex flex-col gap-3.5">
-                {/* Q1 */}
-                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all" open>
-                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
-                    <span>Siapa saja yang boleh bergabung di Barter Up!?</span>
-                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
-                  </summary>
-                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
-                    Siapa saja yang ingin belajar dan bertumbuh! Mulai dari profesional korporat, freelancer, digital marketer, desainer, developer, hingga owner business yang ingin memperluas network dan ilmu. Peserta kami datang dari berbagai industri — justru di situlah serunya: kamu akan dapat insight segar dari orang-orang di luar bidangmu, yang sering kali nggak kepikiran sebelumnya.
-                  </p>
-                </details>
-
-                {/* Q2 */}
-                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all">
-                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
-                    <span>Bagaimana sistem &quot;barter&quot; expertise di Barter Up!?</span>
-                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
-                  </summary>
-                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
-                    Di Barter Up!, setiap orang adalah guru sekaligus murid. Sebelum sesi dimulai, kamu mengisi pemetaan singkat tentang keahlian yang kamu kuasai dan tantangan yang sedang kamu hadapi. Saat networking, kamu akan duduk di meja kecil berisi 5–7 orang yang sudah kami pasangkan berdasarkan kebutuhan dan keahlian masing-masing — jadi obrolannya langsung nyambung dan solutif, bukan basa-basi. Kamu pulang membawa insight baru, sekaligus jadi orang yang membantu peserta lain bertumbuh.
-                  </p>
-                </details>
-
-                {/* Q3 */}
-                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all" open>
-                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
-                    <span>Apakah saya harus sudah punya bisnis sendiri untuk ikut?</span>
-                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
-                  </summary>
-                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
-                    Sama sekali enggak wajib. Peserta Barter Up! sangat beragam: ada karyawan, freelancer, job seeker, founder, owner UMKM, bahkan beberapa yang masih sekolah atau kuliah. Yang penting bukan jabatanmu, tapi kemauan untuk belajar, berbagi, dan berkenalan dengan orang baru.
-                  </p>
-                </details>
-
-                {/* Q4 */}
-                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all" open>
-                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
-                    <span>Seberapa sering meetup diadakan dan di mana lokasinya?</span>
-                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
-                  </summary>
-                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
-                    Acara networking utama kami diadakan 1 kali setiap bulan di area Jakarta Pusat atau Jakarta Selatan, biasanya di akhir pekan supaya nyaman untuk yang bekerja. Di luar acara bulanan, ada juga pertemuan khusus member yang sifatnya occasional — misalnya workshop tematik atau sesi belajar bareng. Detail lokasi selalu kami umumkan saat pendaftaran dibuka.
-                  </p>
-                </details>
-
-                {/* Q5 */}
-                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all">
-                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
-                    <span>Bagaimana cara daftar event Barter Up!?</span>
-                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
-                  </summary>
-                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
-                    Gampang banget! Pendaftaran dibuka sekitar 2 minggu sebelum hari-H lewat form registrasi yang kami bagikan di website ini dan Instagram @barterup.id. Alurnya:<br />
-                    1. Isi form registrasi dengan data dirimu dan topik yang ingin kamu pelajari.<br />
-                    2. Lakukan pembayaran sesuai harga periode yang sedang berlaku (Pre-Registration, Early Bird, atau Normal), lalu unggah bukti transfernya di form yang sama.<br />
-                    3. Setelah pembayaranmu terverifikasi, kamu akan menerima email konfirmasi berisi nomor tiket dan detail acara — simpan email itu baik-baik ya.<br />
-                    4. Datang di hari-H, check-in dengan nama atau nomor tiketmu, dan siap-siap networking!<br />
-                    Kuota tiap event kami batasi supaya sesi meja kecilnya tetap intim dan berkualitas, jadi kalau sudah sreg, jangan tunggu sampai kuotanya habis ya.
-                  </p>
-                </details>
-
-                {/* Q6 */}
-                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all">
-                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
-                    <span>Apakah bergabung dengan komunitas Barter Up! gratis?</span>
-                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
-                  </summary>
-                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
-                    Ada dua pintunya. Pertama, mailing list kami gratis untuk siapa saja — daftar lewat website ini dan kamu akan jadi yang pertama tahu setiap kali pendaftaran event dibuka, termasuk info harga paling hemat. Kedua, untuk jadi member komunitas (termasuk masuk grup WhatsApp Barter Up!), kamu perlu ikut minimal 1 event kami dulu. Kenapa? Karena komunitas ini dibangun dari pertemuan nyata: semua member sudah pernah ketemu dan ngobrol langsung, jadi grupnya aktif, hangat, dan bebas spam.
-                  </p>
-                </details>
-
-                {/* Q7 */}
-                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all">
-                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
-                    <span>Berapa harga tiket event Barter Up!?</span>
-                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
-                  </summary>
-                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
-                    Harga tiket berbeda di tiap event tergantung tema dan venue, dan ada 3 periode pendaftaran: Pre-Registration khusus untuk komunitas (paling hemat, biasanya dibuka 48 jam pertama), Early Bird, lalu Normal sampai hari-H atau kuota habis. Harga yang sedang berlaku selalu tertera jelas di form registrasi — jadi makin cepat kamu daftar, makin hemat. Tiketmu sudah termasuk sesi networking terstruktur dan kesempatan kenalan dengan puluhan profesional serta owner bisnis dalam satu ruangan.
-                  </p>
-                </details>
-
-                {/* Q8 */}
-                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all">
-                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
-                    <span>Saya datang sendiri, apakah akan canggung?</span>
-                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
-                  </summary>
-                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
-                    Tenang, kamu nggak sendirian — kebanyakan peserta kami juga datang sendiri! Beda dengan networking bebas yang sering bikin bingung mau ngobrol sama siapa, di Barter Up! kamu langsung duduk di meja kecil yang sudah kami atur isinya, dengan fasilitator yang memandu jalannya obrolan. Jadi sejak menit pertama kamu sudah punya teman ngobrol, dan pulangnya bawa kenalan baru dari berbagai industri.
-                  </p>
-                </details>
-
-                {/* Q9 */}
-                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all">
-                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
-                    <span>Event-nya pakai bahasa apa?</span>
-                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
-                  </summary>
-                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
-                    Mayoritas event kami menggunakan bahasa Indonesia santai, jadi semua orang bisa ikut ngobrol dengan nyaman. Sesekali kami mengadakan sesi English Networking untuk yang ingin melatih bahasa Inggris sambil networking — sesi seperti ini selalu ditandai jelas di judul event-nya, dan tetap ramah untuk semua level, nggak perlu takut salah grammar.
-                  </p>
-                </details>
-
-                {/* Q10 */}
-                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all">
-                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
-                    <span>Kalau saya berhalangan hadir setelah daftar, bagaimana?</span>
-                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
-                  </summary>
-                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
-                    Kabari kami secepatnya lewat DM Instagram @barterup.id atau email ke hello@barterup.id ya, supaya seat-mu bisa kami tawarkan ke peserta lain di waiting list. Perlu diketahui, tiket yang sudah dibeli tidak dapat di-refund untuk pembatalan dari pihak peserta, karena kuota dan persiapan acara sudah kami kunci berdasarkan jumlah pendaftar. Jadi pastikan jadwalmu kosong sebelum mendaftar ya.
-                  </p>
-                </details>
-
-                {/* Q11 */}
-                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all">
-                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
-                    <span>Kapan event berikutnya?</span>
-                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
-                  </summary>
-                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
-                    Setelah rangkaian event 2026 selesai, kami akan kembali dengan event networking berikutnya di Februari 2027 — dengan tema dan pembicara baru yang sedang kami siapkan. Supaya nggak ketinggalan, join mailing list gratis di website ini atau follow Instagram @barterup.id; info pendaftaran dan harga Pre-Registration akan kami umumkan di sana lebih dulu.
-                  </p>
-                </details>
-
-                {/* Q12 */}
-                <details className="group p-5 rounded-2xl bg-white border border-[#6695fc]/25 shadow-sm transition-all">
-                  <summary className="flex items-center justify-between text-base md:text-lg font-bold text-[#0c48a4] cursor-pointer list-none">
-                    <span>Saya mau kolaborasi / sponsor / menawarkan venue, bagaimana caranya?</span>
-                    <ChevronDown className="w-5 h-5 text-[#6695fc] group-open:rotate-180 transition-transform" />
-                  </summary>
-                  <p className="text-sm text-[#0c48a4]/80 mt-3 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
-                    Wah, senang sekali dengarnya! Barter Up! terbuka untuk kolaborasi venue, sponsor, brand activation, maupun pembicara. Langkah pertamanya: kirim proposal kolaborasimu lewat bit.ly/HelloBarterUp. Tim kami akan meninjau proposalmu dan menghubungimu untuk diskusi langkah berikutnya. Sampai ketemu di proposalmu!
-                  </p>
-                </details>
+                {FAQ_ITEMS.map((faq) => (
+                  <AnimatedFaqItem
+                    key={faq.question}
+                    question={faq.question}
+                    answer={faq.answer}
+                    defaultOpen={faq.defaultOpen}
+                  />
+                ))}
               </div>
             </div>
           </section>
@@ -1124,12 +1044,12 @@ export default function Home() {
                 </div>
                 <div className="flex flex-col items-stretch sm:items-end gap-3 w-full md:w-auto shrink-0">
                   <a
-                    className="px-8 py-5 rounded-2xl bg-white text-[#0c48a4] font-extrabold text-sm uppercase tracking-wider text-center shadow-xl hover:bg-[#f9fe8f] hover:scale-105 transition-all border border-white"
+                    className="px-8 py-5 rounded-2xl bg-white text-[#0c48a4] font-extrabold text-sm uppercase tracking-wider text-center shadow-xl hover:bg-[#f9fe8f] hover:scale-105 active:scale-[0.97] transition-all duration-200 border border-white"
                     href="https://forms.gle/MDuvvGoTrnQpBMR19"
                     rel="noopener noreferrer"
                     target="_blank"
                   >
-                    Join The Circle via WhatsApp 💬
+                    Join the circle
                   </a>
                 </div>
               </div>
@@ -1274,6 +1194,6 @@ export default function Home() {
         article={selectedArticle}
         onClose={() => setSelectedArticle(null)}
       />
-    </>
+    </MotionConfig>
   );
 }
