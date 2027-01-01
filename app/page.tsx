@@ -734,11 +734,11 @@ export default function Home() {
                   <FadeInUp delay={0.16}>
                     <div className="relative rounded-3xl overflow-hidden shadow-md border border-[#6695fc]/25 group h-60 sm:h-64">
                       <Image
-                        alt="Networking santai setelah meetup"
+                        alt="Workshop: Create High Quality Video with Claude"
                         fill
-                        referrerPolicy="no-referrer"
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7nJ2xZCH7-eNbkxxQ25UBvIIN1Hy9It8KoOOseCDZJxjZQFmAJxY-8-KdW3sdcm6l0wPP3hdREM5jO4op9o9v-_aePTfEWCudsEmarVUkCsH5ECIaNiWlM0YZvV-mS8v7qtSE7Jn6677TaOR-V7USkov2JjXT-oDarXMgxZ-u3p8HNO0APFu34G2I8gv13YHkKU6drlsaJR6yEuH6WjoR2le5yR-aML8ZajTmb5PSa2ph_ORNNRfadlmI2uuy-2_e2tQnAyM8lG7Ghw"
+                        src="/images/workshop-video-claude.jpg"
+                        style={{objectPosition: 'center 62%'}}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0c48a4]/85 via-[#0c48a4]/15 to-transparent flex items-end p-5 z-10 pointer-events-none">
                         <div>
@@ -746,7 +746,7 @@ export default function Home() {
                             Workshop
                           </span>
                           <p className="text-white text-base font-bold mt-1.5 leading-snug">
-                            Social Media 101
+                            Create High Quality Video with Claude
                           </p>
                         </div>
                       </div>
