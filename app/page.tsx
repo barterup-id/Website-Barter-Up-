@@ -738,7 +738,7 @@ export default function Home() {
                         sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                         src="/images/gallery-remote-job-hd.jpg"
-                        style={{objectPosition: 'center 62%'}}
+                        style={{objectPosition: 'center 68%'}}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0c48a4]/85 via-[#0c48a4]/20 to-transparent flex items-end p-6 z-10 pointer-events-none">
                         <div>
