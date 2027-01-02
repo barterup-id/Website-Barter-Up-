@@ -509,13 +509,14 @@ export default function Home() {
                   <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-[#6695fc]/30 group bg-white">
                     <div className="relative w-full h-[380px] sm:h-[440px]">
                       <Image
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuB29kh5XySojiRYi0ok1oSXrAYPjz6Uvd7uX1zxdlAd-Qdqa1oPvQx9PBnRJIL3qaP5MP-_6m6Z-Tko84W1LOzyje33SzUDM5IJoitrVTp9u7bXdkMqqB_6unzjTwf7IiVeBfFYr3IFoP1cOFm-o7wV0E0emYeN5qfYep-2tnND6mkTPRF0tZN_MFPShdHRDRLr51Wl8xChmK4W6UFrdew14unrjmsqg58CxI78C295Q7PFab1rbAirxIyzBRoldM4A-tu5CPPQpRr9Ww"
+                        src="/images/hero-senayan-hd.jpg"
                         alt="Suasana Networking dan Barter Keahlian Barter Up Jakarta"
                         fill
                         priority
-                        referrerPolicy="no-referrer"
+                        quality={90}
+                        sizes="(max-width: 1024px) 100vw, 45vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        style={{objectPosition: 'center 25%'}}
+                        style={{objectPosition: 'center 52%'}}
                       />
                     </div>
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0c48a4]/90 via-[#0c48a4]/20 to-transparent flex flex-col justify-end p-5 sm:p-6 z-10 pointer-events-none">
@@ -733,10 +734,11 @@ export default function Home() {
                       <Image
                         alt="Peserta Barter Up berfoto bersama banner networking di Jakarta"
                         fill
-                        referrerPolicy="no-referrer"
+                        quality={90}
+                        sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9GPoDrQhT640kEpwQCYWyieD5X62FbJgMSj5IUwTQIqmwaDQsIL-98Y_tynHdwtMlFON3T71Zvx0Si6ZAY_peIQZELVOlubOusGojP2dW-_3pIKi_s9LZuP3KNV56taMXRt8k-EOr9VZ3wmQTZKYlFHdlB48oyPrrDRdGVXsPrGUnR5Ux6txRt_t2QSf-ETHN6jxU0hp54AnHVAxzTYznldAjmsgirk-Ex7w5UPlk6-bbpuunTBRPc0WwChjwYoBAD8HVb6XLBR2FCw"
-                        style={{objectPosition: 'center 70%'}}
+                        src="/images/gallery-remote-job-hd.jpg"
+                        style={{objectPosition: 'center 62%'}}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0c48a4]/85 via-[#0c48a4]/20 to-transparent flex items-end p-6 z-10 pointer-events-none">
                         <div>
@@ -756,9 +758,11 @@ export default function Home() {
                       <Image
                         alt="Pembicara tamu membawakan materi workshop interaktif"
                         fill
-                        referrerPolicy="no-referrer"
+                        quality={90}
+                        sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6e3T-anOQzH4lYD-cNBPcQtg0uGQQNEskb7_NGwT_dSV6Mm0Ar09f_AuCRBd7XnCB0arhNFoJ86UQliIvSkzX-dHOiWEkDn3Bd-UdeNx5Q3IIOmuoHx3pDzi4Kl3Rzy6jsC6B1WEoAKyXNrzY2SWB97VhwoTohrMXyQaOssbtD5NDCRUbpSf93ioUTLJe1Nzhs_nw8sJFFetgEHf9p4HFejcB__pY1JfXHuXiR1sOZdyOl-palzRxdIvCBrw8s91bsQ"
+                        src="/images/gallery-founders-funding-hd.jpg"
+                        style={{objectPosition: 'center 52%'}}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0c48a4]/85 via-[#0c48a4]/20 to-transparent flex items-end p-6 z-10 pointer-events-none">
                         <div>
@@ -781,9 +785,11 @@ export default function Home() {
                       <Image
                         alt="Diskusi santai peserta di lounge"
                         fill
-                        referrerPolicy="no-referrer"
+                        quality={90}
+                        sizes="(max-width: 768px) 100vw, 33vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCptIm2dFoi4W6RiMTUv8b1y7EeSoj_cbo_ANjxYVkIJGJYH1gVqLJhOgJAlR8unGkI8Y279jFDwHBGVO0iW5xbmyqMoeO2TadmJzjLfgloAZ_Oxv-8No3POq4Uu3cHG3opIkrbrojYOXtkW3nYc81kn3PxaDcubMR_jIo2LkWbymDcgAGNLEGfCi3VNxT85FQMHpxaOOUQ37f18PfTtINE_waWqJi1lGkMO52fXODEDT752Ktuxkmh6MDBtlUAMdvOdw"
+                        src="/images/gallery-workplace-hd.jpg"
+                        style={{objectPosition: 'center 55%'}}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0c48a4]/85 via-[#0c48a4]/15 to-transparent flex items-end p-5 z-10 pointer-events-none">
                         <div>
@@ -825,9 +831,10 @@ export default function Home() {
                       <Image
                         alt="Group foto bersama seluruh peserta Barter Up"
                         fill
-                        referrerPolicy="no-referrer"
+                        quality={90}
+                        sizes="(max-width: 768px) 100vw, 33vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSKVR5XWWayq2IF5aPXdzU39GQMpNGjlQPh_bTa136G3H28Kgs44DLKy6nU-w_HygNNnHgj7s6TQwBeiNJtKLJprQWR4FWXvJH7wCnorAaObTqOWGODF-h9rCfBlU6LFDfel_xYhkR9RLTeL6_YROD2dB1EB-EDlQUOeaeB150ouOkLU4qxXWBJFaeYSvjy1MJ1keI2pKy9b_H_PddPQEcgtbvzRgl6w1_No4003gOaOBtbvQcpCbRVyJ0ZfElWSPh4A"
+                        src="/images/gallery-women-business-hd.jpg"
                         style={{objectPosition: 'center 72%'}}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0c48a4]/85 via-[#0c48a4]/15 to-transparent flex items-end p-5 z-10 pointer-events-none">
