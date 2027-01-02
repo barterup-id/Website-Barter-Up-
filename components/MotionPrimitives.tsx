@@ -1,8 +1,17 @@
 'use client';
 
-import {useEffect, useRef, useState, ReactNode} from 'react';
-import {motion, AnimatePresence, useInView, useReducedMotion} from 'motion/react';
-import {ChevronDown} from 'lucide-react';
+import {useEffect, useRef, useState, ReactNode, MouseEvent} from 'react';
+import {
+  motion,
+  AnimatePresence,
+  useInView,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  useMotionValue,
+} from 'motion/react';
+import {ChevronDown, ArrowUpRight} from 'lucide-react';
 
 export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
@@ -172,11 +181,284 @@ export function AnimatedFaqItem({
             className="overflow-hidden"
           >
             <div className="px-5 pb-5">
-              <p className="text-sm text-[#0c48a4]/80 pt-3 border-t border-[#6695fc]/15 leading-relaxed">
+              <p className="text-sm text-[#0c48a4]/80 pt-3 border-t border-[#6695fc]/15 leading-relaxed whitespace-pre-line">
                 {answer}
               </p>
             </div>
           </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+export function ScrollProgressBar() {
+  const {scrollYProgress} = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 260,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
+  return (
+    <motion.div
+      style={{scaleX, transformOrigin: 'left'}}
+      className="h-[2.5px] w-full bg-gradient-to-r from-[#6695fc] via-[#0c48a4] to-[#ff25af] pointer-events-none"
+      aria-hidden="true"
+    />
+  );
+}
+
+export function TiltPhotoCard({
+  children,
+  className = '',
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const reduced = useReducedMotion();
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const rotateX = useSpring(rx, {stiffness: 240, damping: 24});
+  const rotateY = useSpring(ry, {stiffness: 240, damping: 24});
+
+  const handleMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (reduced) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    ry.set(px * 7);
+    rx.set(-py * 7);
+  };
+
+  const handleLeave = () => {
+    rx.set(0);
+    ry.set(0);
+  };
+
+  return (
+    <motion.div
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      style={{
+        perspective: 900,
+        rotateX: reduced ? 0 : rotateX,
+        rotateY: reduced ? 0 : rotateY,
+        transformStyle: 'preserve-3d',
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function SpotlightCard({
+  children,
+  className = '',
+  glowColor = 'rgba(102, 149, 252, 0.16)',
+}: {
+  children: ReactNode;
+  className?: string;
+  glowColor?: string;
+}) {
+  const [pos, setPos] = useState({x: 0, y: 0, active: false});
+  const reduced = useReducedMotion();
+
+  const handleMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (reduced) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    setPos({x: e.clientX - rect.left, y: e.clientY - rect.top, active: true});
+  };
+
+  return (
+    <div
+      onMouseMove={handleMove}
+      onMouseLeave={() => setPos((p) => ({...p, active: false}))}
+      className={`relative overflow-hidden ${className}`}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-200"
+        style={{
+          opacity: pos.active ? 1 : 0,
+          background: `radial-gradient(280px circle at ${pos.x}px ${pos.y}px, ${glowColor}, transparent 72%)`,
+        }}
+      />
+      <div className="relative z-10 flex flex-col justify-between h-full">{children}</div>
+    </div>
+  );
+}
+
+export function MagneticWrap({
+  children,
+  className = '',
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const reduced = useReducedMotion();
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const x = useSpring(mx, {stiffness: 320, damping: 22});
+  const y = useSpring(my, {stiffness: 320, damping: 22});
+
+  const handleMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (reduced) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+    const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
+    mx.set(Math.max(-8, Math.min(8, dx)));
+    my.set(Math.max(-6, Math.min(6, dy)));
+  };
+
+  const handleLeave = () => {
+    mx.set(0);
+    my.set(0);
+  };
+
+  return (
+    <motion.div
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      style={{x: reduced ? 0 : x, y: reduced ? 0 : y}}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function CtaParallaxBanner({
+  children,
+  className = '',
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const {scrollYProgress} = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const yPink = useTransform(scrollYProgress, [0, 1], [24, -24]);
+  const yYellow = useTransform(scrollYProgress, [0, 1], [-24, 24]);
+
+  return (
+    <div ref={ref} className={className}>
+      <motion.div
+        style={{y: reduced ? 0 : yPink}}
+        className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-[#ff25af]/30 blur-3xl pointer-events-none"
+        aria-hidden="true"
+      />
+      <motion.div
+        style={{y: reduced ? 0 : yYellow}}
+        className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-[#f9fe8f]/30 blur-3xl pointer-events-none"
+        aria-hidden="true"
+      />
+      {children}
+    </div>
+  );
+}
+
+export function CircleStampButton({
+  href,
+  label = 'Join the circle',
+  imageSrc = '/images/cta-circle-event.jpg',
+}: {
+  href: string;
+  label?: string;
+  imageSrc?: string;
+}) {
+  const [origin, setOrigin] = useState({x: 50, y: 50});
+  const [hovered, setHovered] = useState(false);
+  const [clicked, setClicked] = useState(false);
+  const reduced = useReducedMotion();
+
+  const updateOrigin = (e: MouseEvent<HTMLAnchorElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setOrigin({
+      x: Math.round(e.clientX - rect.left),
+      y: Math.round(e.clientY - rect.top),
+    });
+  };
+
+  const handleEnter = (e: MouseEvent<HTMLAnchorElement>) => {
+    updateOrigin(e);
+    setHovered(true);
+  };
+
+  const handleLeave = (e: MouseEvent<HTMLAnchorElement>) => {
+    updateOrigin(e);
+    setHovered(false);
+  };
+
+  const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    updateOrigin(e);
+    setClicked(true);
+    setTimeout(() => setClicked(false), 650);
+  };
+
+  return (
+    <div className="relative flex items-center justify-center shrink-0">
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onMouseEnter={handleEnter}
+        onMouseLeave={handleLeave}
+        onClick={handleClick}
+        className="relative inline-flex items-center justify-center min-w-[260px] h-[76px] px-10 rounded-full bg-white text-[#0c48a4] border-2 border-white shadow-2xl overflow-hidden select-none focus:outline-none focus-visible:ring-4 focus-visible:ring-[#f9fe8f]"
+      >
+        {/* Idle Layer: White Background + Royal Blue Text */}
+        <span className="relative z-10 inline-flex items-center gap-2.5 font-black text-sm uppercase tracking-widest text-[#0c48a4]">
+          <span>{label}</span>
+          <ArrowUpRight className="w-4 h-4" />
+        </span>
+
+        {/* Hover Reveal Layer: Event Photo + White Text clipped by Cursor-Origin Circle */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center rounded-full overflow-hidden"
+          style={{
+            clipPath: hovered || clicked
+              ? `circle(155% at ${origin.x}px ${origin.y}px)`
+              : `circle(0% at ${origin.x}px ${origin.y}px)`,
+            transition: reduced
+              ? 'none'
+              : 'clip-path 380ms cubic-bezier(0.22, 1, 0.36, 1)',
+          }}
+        >
+          <img
+            src={imageSrc}
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out"
+            style={{
+              objectPosition: 'center 55%',
+              transform: hovered ? 'scale(1.06)' : 'scale(1)',
+            }}
+          />
+          <span className="absolute inset-0 bg-[#0c48a4]/55" />
+          <span className="relative z-10 inline-flex items-center gap-2.5 font-black text-sm uppercase tracking-widest text-white drop-shadow-sm">
+            <span>{label}</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </span>
+        </span>
+      </a>
+
+      {/* Click Unclipped Radial Flood Ring */}
+      <AnimatePresence>
+        {clicked && !reduced && (
+          <motion.span
+            key="click-flood"
+            aria-hidden="true"
+            initial={{scale: 0.4, opacity: 0.85}}
+            animate={{scale: 4.5, opacity: 0}}
+            exit={{opacity: 0}}
+            transition={{duration: 0.55, ease: EASE_OUT}}
+            className="pointer-events-none absolute w-40 h-40 rounded-full bg-[#f9fe8f]/70 z-0"
+          />
         )}
       </AnimatePresence>
     </div>
